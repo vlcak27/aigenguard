@@ -49,6 +49,22 @@ static-only trust boundary, add runtime dependencies, or expand detectors.
 - Added a copy-paste-runnable "60-second quickstart" near the top of the README
   that reviews a bundled risky example and returns real findings with no setup.
 
+### Engineering maturity
+
+- Added `mypy` static type checking (dev-dep, pinned `2.3.1`, configured in
+  `pyproject.toml`) wired into `make check` and CI. Most of the package is
+  checked strictly (`check_untyped_defs`); a small, explicitly listed backlog of
+  core engine modules that still thread dynamic `dict[str, object]` shapes is
+  parsed but not yet gated. Annotated several modules to shrink that backlog
+  without changing behavior; no blanket ignores.
+- Added `coverage` reporting (dev-dep) to `make check` and CI with a real,
+  gated floor in `[tool.coverage.report]` (statement coverage is ~91%).
+- Made `make check` the single green-path command (lint, type check, tests with
+  the coverage gate, and the precision corpus) and documented it in the README
+  and CONTRIBUTING.
+- Left the ruff rule set deliberately unchanged (explicit `E4`/`E7`/`E9`/`F`),
+  per the project's lint-stability rule.
+
 ### Compatibility
 
 - No change to the static trust boundary, the zero-runtime-dependency policy, or

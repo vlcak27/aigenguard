@@ -66,8 +66,8 @@ def diff_reports(baseline: dict[str, Any], current: dict[str, Any]) -> dict[str,
     changed_components = {item["component"] for item in security_changes if item["change"] != "no_effect"}
     changed_ids = {
         _diff_finding("mcp_servers", item)["id"] for item in _list(current.get("mcp_servers"))
-        if isinstance(item, dict) and (str(item.get("path", "")) + "#" + item.get("config_identity", item.get("config_pointer", "/mcpServers/" +
-            pointer_part(str(item.get("name", "")))))) in changed_components
+        if isinstance(item, dict) and (str(item.get("path", "")) + "#" + str(item.get("config_identity", item.get("config_pointer", "/mcpServers/" +
+            pointer_part(str(item.get("name", ""))))))) in changed_components
     }
     introduced = [current_findings[item_id] for item_id in current_ids - baseline_ids]
     introduced.extend({

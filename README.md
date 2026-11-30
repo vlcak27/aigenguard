@@ -358,15 +358,20 @@ RunBOM:
 
 ```bash
 pip install -e ".[dev]"
-ruff check .
-pytest
-```
-
-Or run the project check:
-
-```bash
 make check
 ```
+
+`make check` is the single green-path command. It runs, matching CI:
+
+- `ruff` lint (pinned, explicit `E4`/`E7`/`E9`/`F` rule set)
+- `mypy` static type checking (most modules strict; a small engine backlog is
+  documented in `pyproject.toml` and `CONTRIBUTING.md`)
+- the test suite under `coverage`, which fails below the floor in
+  `pyproject.toml` (currently ~91% statement coverage)
+- the static [precision corpus](docs/precision.md#corpus-results)
+
+Run any stage on its own with `make lint`, `make typecheck`, `make test`,
+`make coverage`, or `make precision`.
 
 Useful docs:
 

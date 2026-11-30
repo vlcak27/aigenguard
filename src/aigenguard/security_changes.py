@@ -145,7 +145,7 @@ def mcp_security_config(definition: object) -> dict:
     ):
         parsed = [configured_path(arg) for arg in arguments if not arg.startswith("-")]
         if len(parsed) == len(arguments) and all(path is not None for path in parsed):
-            paths = sorted(set(parsed))
+            paths = sorted({path for path in parsed if path is not None})
     known = {"command", "args", "env", "url", "endpoint", "transport", "type", "name", "id"}
     return {
         "schema_version": "1", "complete": bool(command or endpoint),

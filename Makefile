@@ -1,4 +1,4 @@
-.PHONY: install lint test check demo mcp-demo clean
+.PHONY: install lint typecheck test coverage precision check demo mcp-demo clean
 
 PYTHON ?= python3
 AIGENGUARD ?= $(shell if [ -x .venv/bin/aigenguard ]; then printf '.venv/bin/aigenguard'; else printf 'aigenguard'; fi)
@@ -9,10 +9,22 @@ install:
 lint:
 	$(PYTHON) -m ruff check .
 
+typecheck:
+	$(PYTHON) -m mypy
+
 test:
 	$(PYTHON) -m pytest
 
-check: lint test
+coverage:
+	$(PYTHON) -m coverage run -m pytest
+	$(PYTHON) -m coverage report
+
+precision:
+	$(PYTHON) scripts/precision_corpus.py
+
+# Single green-path command: lint, type-check, tests with coverage gate, and the
+# static precision corpus. Matches the CI gates.
+check: lint typecheck coverage precision
 
 demo:
 	$(AIGENGUARD) scan examples/research-agent --output-dir aigenguard-report --html --mermaid --sarif --pretty
