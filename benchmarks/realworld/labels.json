@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "repo": "langchain-ai/langgraph",
+    "type": "secret_leak",
+    "path": "libs/cli/langgraph_cli/constants.py",
+    "line": 5,
+    "category": "api_key",
+    "verdict": "needs_context",
+    "note": "SUPABASE_PUBLIC_API_KEY: a real JWT, but the Supabase *public anon* key (payload role is `anon`), which is designed to ship in client code. Correctly detected as a key-shaped value; not a dangerous leak."
+  },
+  {
+    "repo": "modelcontextprotocol/python-sdk",
+    "type": "secret_leak",
+    "path": "src/mcp/client/auth/extensions/identity_assertion.py",
+    "line": 114,
+    "category": "token",
+    "verdict": "false_positive",
+    "note": "Docstring prose: `token_endpoint_auth_method: Confidential-client auth method ...`. The matched value is the English phrase after the colon, not a credential."
+  },
+  {
+    "repo": "openai/openai-agents-python",
+    "type": "secret_leak",
+    "path": "tests/extensions/sandbox/test_blaxel.py",
+    "line": 3194,
+    "category": "api_key",
+    "verdict": "false_positive",
+    "note": "Test fixture: a synthetic `secret_access_key` value ending in `-sentinel`. Not a real credential."
+  },
+  {
+    "repo": "openai/openai-agents-python",
+    "type": "secret_leak",
+    "path": "tests/extensions/sandbox/test_blaxel.py",
+    "line": 3228,
+    "category": "api_key",
+    "verdict": "false_positive",
+    "note": "Test fixture: a synthetic `secret_access_key` value. Not a real credential."
+  },
+  {
+    "repo": "openai/openai-agents-python",
+    "type": "secret_leak",
+    "path": "tests/extensions/sandbox/test_blaxel.py",
+    "line": 3703,
+    "category": "api_key",
+    "verdict": "false_positive",
+    "note": "Test fixture: a synthetic `secret_access_key` value. Not a real credential."
+  }
+]

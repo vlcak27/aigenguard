@@ -6,10 +6,10 @@
     "why": "Official MCP reference servers: MCP configs, prompts, and TypeScript/Python tool code."
   },
   {
-    "name": "crewAIInc/crewAI",
-    "url": "https://github.com/crewAIInc/crewAI.git",
-    "commit": "32404294762e4c4820aa049664cc19e819d0b1e5",
-    "why": "Popular multi-agent framework: agents, tools, and provider/model usage."
+    "name": "crewAIInc/crewAI-examples",
+    "url": "https://github.com/crewAIInc/crewAI-examples.git",
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "why": "Official CrewAI example agents: agents, tasks, tools, and provider/model usage (the framework monorepo is too large to scan quickly)."
   },
   {
     "name": "langchain-ai/langgraph",

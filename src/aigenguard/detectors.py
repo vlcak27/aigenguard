@@ -8,6 +8,7 @@ import json
 import re
 from pathlib import PurePosixPath
 import tomllib
+import warnings
 from typing import Protocol
 
 from .mcp import MCP_CONFIG_FILENAMES, analyze_mcp_config
@@ -281,7 +282,20 @@ GENERIC_SECRET_VALUE_RE = re.compile(
     (?P=quote)?
     """
 )
-COHERE_SECRET_VALUE_RE = re.compile(r"(?<![A-Za-z0-9_-])[A-Za-z0-9]{40,}(?![A-Za-z0-9_-])")
+# Cohere keys have no distinctive prefix (a ~40-char alphanumeric run), so the
+# fallback requires the token to be *assigned to a cohere-named field*. A bare
+# 40-char run on any line mentioning "cohere" (e.g. a model id or a recorded
+# response body) is otherwise a large false-positive source.
+COHERE_SECRET_ASSIGNMENT_RE = re.compile(
+    r"""(?ix)
+    \bcohere[a-z0-9_.-]*\b
+    \s*[:=]\s*
+    (?P<quote>["']?)
+    (?P<value>[A-Za-z0-9]{40,})
+    (?P=quote)?
+    (?![A-Za-z0-9_-])
+    """
+)
 PLACEHOLDER_SECRET_VALUES = {
     "api_key",
     "apikey",
@@ -654,8 +668,8 @@ def detect_secret_leak_values(text: str, relpath: str) -> list[dict[str, object]
                 ),
             )
         if "cohere" in line.lower() and GENERIC_SECRET_VALUE_RE.search(line) is None:
-            for match in COHERE_SECRET_VALUE_RE.finditer(line):
-                value = match.group(0)
+            for match in COHERE_SECRET_ASSIGNMENT_RE.finditer(line):
+                value = match.group("value")
                 if _is_placeholder_secret_value(value):
                     continue
                 _append_unique(
@@ -785,6 +799,15 @@ def _matches_provider_secret_value(value: str) -> bool:
     return any(pattern.search(value) is not None for *_, pattern in SECRET_VALUE_PATTERNS)
 
 
+# Characters that only appear in code, not in an opaque credential token. The
+# generic matcher otherwise fires on lines like `token = ctx.set(config)`,
+# `secret = path.join(outside, "x")`, or f-strings and dict indexing.
+_CODE_EXPRESSION_CHARS = frozenset("(){}[]<>`\\|&;")
+# SCREAMING_SNAKE_CASE values are environment-variable names / constants being
+# referenced (e.g. INCLUDE_SECRETS_VAR = "GET_ENV_INCLUDE_SECRETS"), not values.
+_SCREAMING_SNAKE_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+$")
+
+
 def _looks_like_secret_value(value: str) -> bool:
     stripped = value.strip().strip("\"'`")
     if stripped.startswith("-----BEGIN"):
@@ -793,10 +816,22 @@ def _looks_like_secret_value(value: str) -> bool:
         return False
     if len(set(stripped)) < 6:
         return False
-    has_letter = any(char.isalpha() for char in stripped)
+    if any(char in _CODE_EXPRESSION_CHARS for char in stripped):
+        return False
+    if _SCREAMING_SNAKE_RE.match(stripped):
+        return False
+    has_lower = any(char.islower() for char in stripped)
+    has_upper = any(char.isupper() for char in stripped)
     has_digit = any(char.isdigit() for char in stripped)
+    # An opaque credential shows character-class diversity: a digit or mixed
+    # case. Single-case tokens with no digit are dictionary-word identifiers,
+    # dotted attribute access, or placeholders (`your-api-key`,
+    # `client_secret_basic`, `self.context.client_metadata.scope`,
+    # `sandbox-memory-session-secret`) -- names, not credential values.
+    if not (has_digit or (has_lower and has_upper)):
+        return False
     has_secret_punctuation = any(char in "_-./+=" for char in stripped)
-    return has_letter and (has_digit or has_secret_punctuation)
+    return (has_lower or has_upper) and (has_digit or has_secret_punctuation)
 
 
 def _severity_rank(severity: str) -> int:
@@ -1272,7 +1307,11 @@ def _parse_python_ast(relpath: str, text: str | None) -> ast.AST | None:
     if text is None or PurePosixPath(relpath).suffix.lower() != ".py":
         return None
     try:
-        return ast.parse(text)
+        # Static parse only (never executed/imported). Suppress SyntaxWarning so
+        # scanned third-party code cannot spam the reviewer's terminal.
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return ast.parse(text)
     except SyntaxError:
         return None
 

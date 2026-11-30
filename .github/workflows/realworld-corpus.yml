@@ -1,0 +1,61 @@
+name: Real-world corpus
+
+# Non-blocking: this job fetches real third-party repositories over the network,
+# so it is allowed to fail (rate limits, upstream outages) without blocking a
+# merge. It exists to catch precision regressions on real code early.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly, Monday 07:13 UTC (off the hour to avoid scheduler congestion).
+    - cron: "13 7 * * 1"
+  pull_request:
+    paths:
+      - "scripts/realworld_corpus.py"
+      - "benchmarks/realworld/**"
+      - "src/aigenguard/detectors.py"
+      - ".github/workflows/realworld-corpus.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  realworld:
+    name: Real-world static scan (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+
+      - name: Run real-world corpus
+        run: |
+          python scripts/realworld_corpus.py --json realworld-results.json | tee realworld.txt
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Real-world corpus"
+            echo
+            echo "Static scan of pinned public AI-agent repositories (non-blocking)."
+            echo
+            echo '```'
+            cat realworld.txt 2>/dev/null || echo "run did not complete (likely network/rate limit)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: realworld-results
+          path: |
+            realworld-results.json
+            realworld.txt

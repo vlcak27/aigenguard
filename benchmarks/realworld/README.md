@@ -33,6 +33,32 @@ credential value." That is exactly the kind of finding that would block a commit
 and annoy a developer if wrong, so it is the honest place to measure a
 real-world false-positive rate.
 
+## Results (pinned snapshot)
+
+Across the 5 pinned repositories (full snapshot in [`results.json`](results.json)):
+
+- **No real leaked credentials exist** in these well-maintained repos, so there
+  is nothing for the secret-leak detector to *correctly* flag. The honest metric
+  here is false-positive **volume**, not precision.
+- The first run surfaced **357** secret-leak findings. A 62-finding hand-triaged
+  sample was **~100% false positives** (variable names like `token`/`secret`,
+  dotted attribute access, env-var names, test fixtures, docs prose, and
+  `your-api-key` placeholders), with **0 true leaks**.
+- Tightening the generic-secret value heuristic and the Cohere fallback (see the
+  changelog) cut that to **5** findings — a **98.6% reduction**.
+- All 5 survivors are triaged in [`labels.json`](labels.json): **4 residual
+  false positives** (3 synthetic test-fixture values, 1 docstring) and **1
+  correctly detected but *public* key** (a Supabase `anon` JWT, labeled
+  `needs_context`). Still **0 true credential leaks**.
+
+Takeaway, stated plainly: AigenGuard's secret-leak findings are **review
+signals, prone to false positives on real code**, not a secret scanner. For real
+credential coverage use Gitleaks or TruffleHog (see
+[comparison](../../docs/comparison.md)). The synthetic
+[precision corpus](../../docs/precision.md#corpus-results) measures detector
+*stability*; this corpus measures *real-world noise*, and they are reported
+separately on purpose.
+
 ## How to reproduce
 
 From the repository root (requires network to fetch the repositories; scanning

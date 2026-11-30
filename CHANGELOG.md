@@ -2,6 +2,39 @@
 
 All notable changes to AigenGuard, previously AgentBOM, are documented here.
 
+## Unreleased
+
+### Real-world validation and detector precision
+
+- Added a reproducible real-world validation corpus
+  (`scripts/realworld_corpus.py`, `benchmarks/realworld/`) that static-scans a
+  pinned set of real public AI-agent repositories (MCP servers, CrewAI examples,
+  LangGraph, OpenAI Agents SDK, MCP Python SDK) — never executing or importing
+  their code — and scores secret-leak findings against auditable hand-triaged
+  labels. A non-blocking CI job re-runs it.
+- The first real-world run exposed a severe false-positive problem: the
+  secret-leak heuristics produced 357 findings across the five repositories, and
+  a hand-triaged sample was almost entirely false positives (variable names like
+  `token`/`secret`, dotted attribute access, env-var names, test fixtures, docs
+  prose, and `your-api-key` placeholders) with no true credential leaks.
+- Tightened `_looks_like_secret_value` so a generic match must look like an
+  opaque credential: reject code-expression characters, SCREAMING_SNAKE
+  environment-variable names, and single-case tokens with no digit (dictionary
+  words, dotted code, placeholders). Provider-shaped keys and digit/mixed-case
+  secrets are unchanged.
+- Tightened the Cohere fallback (which has no distinctive key prefix) to require
+  the ~40-character token to be assigned to a cohere-named field, instead of
+  firing on any line that merely mentions "cohere".
+- Suppressed `SyntaxWarning` from the static `ast.parse` of scanned Python so
+  third-party code cannot spam the reviewer's terminal. Parsing remains static;
+  scanned code is still never executed or imported.
+- Together these cut the five-repo secret-leak findings from 357 to 5 (a 98.6%
+  reduction) with no change to the synthetic precision corpus (still 18/18) or
+  any existing test. The 5 survivors are triaged in `benchmarks/realworld/`: 4
+  residual false positives (test fixtures and a docstring) and 1 correctly
+  detected but *public* key; none are true credential leaks. Reported honestly —
+  secret-leak findings remain review signals, not a secret-scanner replacement.
+
 ## v1.0.0
 
 First production/stable release. 1.0 focuses on making AigenGuard's value
