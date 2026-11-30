@@ -22,6 +22,21 @@ static-only trust boundary, add runtime dependencies, or expand detectors.
   pilot records (`docs/release-0.9.0.md`, `docs/review-pilot.md`, prior
   changelog entries) are left intact.
 
+### Proof of precision
+
+- `scripts/precision_corpus.py` now computes and prints a reproducible precision
+  summary (sample count, benign/risky split, false positives/negatives, and a
+  by-severity breakdown of caught risky fixtures), with `--json` to emit the same
+  metrics as a machine-readable artifact.
+- Surfaced an honest headline near the top of the README: on the labelled
+  18-fixture corpus (10 benign, 8 risky), AigenGuard catches 8/8 risky fixtures
+  at the expected severity with 0 false-positive blocking findings — fixture-level
+  precision and recall of 100%, with explicit small-corpus caveats and a
+  methodology link.
+- Locked those exact counts with `tests/test_static_precision_corpus.py` and
+  surfaced the headline plus a JSON artifact in the Precision Corpus CI job, so
+  the number is gated, not claimed.
+
 ### Compatibility
 
 - No change to the static trust boundary, the zero-runtime-dependency policy, or

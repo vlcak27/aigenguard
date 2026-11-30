@@ -26,14 +26,27 @@ jobs:
 
       - name: Run precision corpus
         run: |
-          python scripts/precision_corpus.py | tee precision-corpus.txt
+          python scripts/precision_corpus.py --json precision-summary.json | tee precision-corpus.txt
+
+          HEADLINE="$(python -c 'import json,sys; print(json.load(open("precision-summary.json"))["headline"])')"
 
           {
             echo "## Precision Corpus"
             echo
             echo "Static precision regression corpus for AigenGuard."
             echo
+            echo "**$HEADLINE**"
+            echo
             echo '```'
             cat precision-corpus.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload precision summary
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: precision-summary
+          path: |
+            precision-summary.json
+            precision-corpus.txt

@@ -30,6 +30,41 @@ detectors and broader patterns should first explain which corpus case they
 improve, which false-positive risk they introduce, and what regression fixture
 will hold that boundary.
 
+## Corpus results
+
+The corpus is small and deliberately curated. It is a regression gate, not a
+population accuracy estimate or broad vulnerability coverage.
+
+Reproduce the current numbers from the repository root with a single command:
+
+```sh
+python scripts/precision_corpus.py
+```
+
+Add `--json results.json` to also write a machine-readable summary.
+
+As of the 1.0.0 release line the corpus contains **18 labelled fixtures**
+(10 benign, 8 risky). On this corpus AigenGuard:
+
+- flags **8/8 risky fixtures** at or above their labelled minimum severity
+  (2 critical, 5 high, 1 medium) — **0 false negatives**;
+- raises **0 false-positive blocking findings** on the 10 benign fixtures.
+
+That is fixture-level precision 100% and recall 100% on this regression corpus.
+A benign fixture counts as a false positive when it produces any commit-blocking
+finding (policy violation, policy-gap finding, or redacted secret leak) at high
+or critical severity; a risky fixture counts as caught when its expected static
+signal appears at or above its labelled minimum severity.
+
+These exact counts are enforced by `tests/test_static_precision_corpus.py`, so
+the headline cannot silently drift, and the Precision Corpus CI job fails the
+build on any regression.
+
+The honest caveat: 18 curated fixtures show the detectors stay explainable and
+stable, not that AigenGuard catches every risky pattern or never misfires on
+real-world repositories. Treat the number as a regression signal, not a coverage
+guarantee.
+
 ## Confidence
 
 Confidence means the strength of static evidence, not exploitability.

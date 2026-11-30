@@ -9,6 +9,14 @@ repositories for risky prompts, MCP permissions, and leaked AI/API keys.
 ![Python](https://img.shields.io/pypi/pyversions/aigenguard)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+> **Proof it doesn't cry wolf.** On a labelled 18-fixture regression corpus
+> (10 benign, 8 risky), AigenGuard catches **8/8 risky fixtures** at the
+> expected severity and raises **0 false-positive blocking findings** on the
+> benign ones — fixture-level precision and recall of 100%. It is a small,
+> deliberately curated corpus, not broad coverage. Reproduce in one command:
+> `python scripts/precision_corpus.py`.
+> [Methodology and caveats →](docs/precision.md#corpus-results)
+
 AigenGuard helps review AI-agent repositories before risky changes land in git.
 It installs a repo-local pre-commit guard and produces deterministic static
 review signals for code, prompts, MCP config, policy gaps, and AI/API credential
