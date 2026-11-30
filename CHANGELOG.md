@@ -35,6 +35,13 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
   false-positive finding (`docs/writeup.md`), a `docs/launch-checklist.md` (where
   and how a human shares it), and `docs/good-first-issues.md` (8 scoped
   contributor tasks with acceptance criteria), cross-linked from CONTRIBUTING.
+- Broadened PyPI keywords and classifiers for discoverability (MCP, LLM/AI
+  security, DevSecOps, SAST, supply-chain, pre-commit) without changing the
+  project description.
+- Added `outreach/list-submissions.md`: ready-to-send entries for real curated
+  lists (awesome-mcp-security, awesome-llm-security, awesome-ai-security,
+  awesome-devsecops, the pre-commit.com registry), each with the target repo,
+  exact entry text, and a "verify before submitting" note. A human opens the PRs.
 
 ### Real-world validation and detector precision
 

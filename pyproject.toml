@@ -11,18 +11,40 @@ requires-python = ">=3.11"
 authors = [{ name = "AigenGuard contributors" }]
 license = { text = "MIT" }
 dependencies = []
-keywords = ["ai", "agents", "security", "pre-commit", "policy", "mcp", "sarif"]
+keywords = [
+    "ai",
+    "ai-agents",
+    "agents",
+    "security",
+    "ai-security",
+    "llm-security",
+    "appsec",
+    "devsecops",
+    "pre-commit",
+    "policy",
+    "mcp",
+    "model-context-protocol",
+    "sarif",
+    "sast",
+    "static-analysis",
+    "secrets-detection",
+    "supply-chain-security",
+    "agent-security",
+]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Intended Audience :: Information Technology",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Security",
     "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Utilities",
 ]
 
 [project.urls]
