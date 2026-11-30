@@ -52,4 +52,4 @@ python scripts/generate_og_image.py
   looks active and welcoming.
 - Add a short pinned "Start here" discussion or issue linking the
   [quickstart](../README.md#60-second-quickstart) and the
-  [real-world write-up](writeup.md).
+  [real-world write-up](../outreach/launch-post.md).

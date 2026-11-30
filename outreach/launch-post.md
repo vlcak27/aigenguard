@@ -1,7 +1,7 @@
 # I ran my AI-agent security scanner on 5 popular real repos — here's what the false-positive rate taught me
 
 *A draft launch write-up. Honest and technical; the maintainer posts it (see
-[launch-checklist.md](launch-checklist.md)). Every number here is reproducible
+[launch-checklist.md](posting-checklist.md)). Every number here is reproducible
 from this repository.*
 
 ---
@@ -84,7 +84,7 @@ credential coverage, use Gitleaks or TruffleHog. AigenGuard's edge is elsewhere:
 the agent-specific layer that generic tools don't model — a widened MCP
 filesystem permission, a prompt that grants shell, a key sitting next to the
 capabilities the agent already has. (Worked examples:
-[docs/novelty.md](novelty.md).)
+[docs/novelty.md](../docs/novelty.md).)
 
 ## Reproduce everything
 

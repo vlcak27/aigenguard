@@ -72,5 +72,6 @@ keep the suite green.
 
 ## 5. Announce
 
-Once the release is live, see [docs/launch-checklist.md](launch-checklist.md)
-for where and how to share it.
+Once the release is live, see the
+[posting checklist](../outreach/posting-checklist.md) for where and how to
+share it.

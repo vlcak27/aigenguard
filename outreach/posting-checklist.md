@@ -1,15 +1,15 @@
 # Launch checklist (maintainer)
 
-The write-up in [writeup.md](writeup.md) is the thing to share. **A human posts
+The write-up in [writeup.md](launch-post.md) is the thing to share. **A human posts
 it** — these communities are allergic to automated/astroturfed promotion, and
 honesty is the whole point. Post from your own account, in your own words.
 
 ## Before you post
 
 - [ ] Publish the `v1.0.0` release + PyPI + Marketplace
-      ([marketplace-publish.md](marketplace-publish.md)) so links and install
+      ([marketplace-publish.md](../docs/marketplace-publish.md)) so links and install
       commands work.
-- [ ] Do the [repo setup](repo-setup.md): About text, Topics, social image.
+- [ ] Do the [repo setup](../docs/repo-setup.md): About text, Topics, social image.
 - [ ] Re-run `python scripts/realworld_corpus.py` and confirm the numbers in the
       write-up still match (pinned commits, so they should).
 - [ ] Skim the write-up for anything that reads as overclaiming. There should be
@@ -43,10 +43,10 @@ supply-chain attacks").
 - Thank people who find false positives or missed detections — that's the point,
   and the real-world corpus exists to absorb it. Offer to add their case.
 - If someone says "Gitleaks already does secrets" — agree, and point to
-  [comparison.md](comparison.md) and [novelty.md](novelty.md): AigenGuard is the
+  [comparison.md](../docs/comparison.md) and [novelty.md](../docs/novelty.md): AigenGuard is the
   agent-config layer, not a secret scanner.
 - Convert concrete suggestions into issues (see
-  [good-first-issues.md](good-first-issues.md)); link them back in the thread.
+  [good-first-issues.md](../docs/good-first-issues.md)); link them back in the thread.
 - Never argue or inflate. The credible move is to say "fair, that's on the
   roadmap / here's the tradeoff."
 

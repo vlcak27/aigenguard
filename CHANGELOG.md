@@ -32,7 +32,7 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
   via `scripts/generate_og_image.py`) and `docs/repo-setup.md` (GitHub About
   text, Topics, and where to upload the social image).
 - Added an honest, reproducible launch write-up built on the real 5-repo
-  false-positive finding (`docs/writeup.md`), a `docs/launch-checklist.md` (where
+  false-positive finding (`outreach/launch-post.md`), a `outreach/posting-checklist.md` (where
   and how a human shares it), and `docs/good-first-issues.md` (8 scoped
   contributor tasks with acceptance criteria), cross-linked from CONTRIBUTING.
 - Broadened PyPI keywords and classifiers for discoverability (MCP, LLM/AI
@@ -47,6 +47,12 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
   install options, and a comparison table, tuned (honestly) for queries like
   "MCP security scanner" and "AI agent pre-commit security". `docs/seo.md`
   records the target keywords, their placement, and how to enable Pages.
+- Consolidated the outreach kit under `outreach/` (moved the launch write-up and
+  posting checklist there) and added platform-specific, truthful, human-posted
+  variants: Show HN, r/netsec (findings-framed), lobste.rs, a dev.to/Medium
+  article wrapper with canonical URL, three LinkedIn/X posts, and meetup/
+  conference CFP abstracts — all with an integrity preamble (disclose authorship,
+  real numbers only, no fake engagement).
 
 ### Real-world validation and detector precision
 
