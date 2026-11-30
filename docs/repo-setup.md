@@ -46,7 +46,13 @@ python scripts/generate_og_image.py
 - Issue templates and `CONTRIBUTING.md` — lower the bar for contributors
   (see [good-first-issues.md](good-first-issues.md)).
 
-## 5. Optional but high-signal
+## 5. Enable Discussions
+
+Settings → General → Features → check **Discussions**. It gives newcomers a
+low-stakes place to ask questions and report false positives, and the README's
+Community section links to it.
+
+## 6. Optional but high-signal
 
 - Pin 2–3 issues from [good-first-issues.md](good-first-issues.md) so the repo
   looks active and welcoming.

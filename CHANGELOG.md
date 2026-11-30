@@ -54,6 +54,19 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
   conference CFP abstracts — all with an integrity preamble (disclose authorship,
   real numbers only, no fake engagement).
 
+### Recurring risk-report engine and community
+
+- Added `scripts/risk_report.py` and a monthly `risk-report.yml` workflow that
+  re-scan the pinned public corpus and publish `docs/risk-report.md` — an
+  aggregate, reproducible snapshot of the AI-agent config surface. Responsible by
+  construction: aggregate/neutral public inventory only (distinct provider/
+  framework/capability kinds, not per-file occurrences), no per-repo shaming, no
+  secret values, and a documented stance to disclose any real leak privately
+  first. The current snapshot finds 0 real credential leaks.
+- Opened the README with a 10-second hook (a "try it now" line and a proof line)
+  and added a Community section (report false positives, good first issues,
+  Discussions). Documented enabling Discussions in `docs/repo-setup.md`.
+
 ### In-PR results and badge
 
 - Added an opt-in `pr-comment` input to the GitHub Action: on `pull_request`

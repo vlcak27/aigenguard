@@ -18,6 +18,14 @@ they land in git.
 ![Python](https://img.shields.io/pypi/pyversions/aigenguard)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+**Try it now** (no install): `uvx aigenguard scan . --pretty` — or add a one-line
+[pre-commit hook or GitHub Action](#three-ways-to-adopt-each-30-seconds-no-lock-in).
+Zero runtime dependencies, static-only (it never runs your code).
+
+**Proof, not promises:** 0 false positives / 0 false negatives on an 18-fixture
+synthetic corpus, and a measured **357 → 5** false-positive reduction on 5 real
+public AI-agent repos after honest triage (details below).
+
 ## Why this exists
 
 AI agents now ship with prompt files, tool permissions, and MCP server configs
@@ -476,3 +484,21 @@ Useful docs:
 - [Agent risk taxonomy](docs/agent-risk-taxonomy.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [RunBOM](docs/runbom.md)
+- [AI-agent config risk report](docs/risk-report.md) (regenerated monthly)
+- Install: [Docker](docs/docker.md) · [Homebrew](docs/homebrew.md) · [badge](docs/badge.md)
+- Maintainer: [Marketplace](docs/marketplace-publish.md) · [repo setup](docs/repo-setup.md) · [SEO](docs/seo.md) · [outreach kit](outreach/README.md)
+
+## Community
+
+AigenGuard is young and actively looking for real-world feedback — especially
+false positives and missed detections.
+
+- **Found a false positive or a miss?** That's the most valuable thing you can
+  report. Open an issue; we add real cases to the
+  [real-world corpus](benchmarks/realworld/README.md).
+- **Want to contribute?** Start with a
+  [good first issue](docs/good-first-issues.md) and the
+  [contributing guide](CONTRIBUTING.md) (dev loop, how to add a fixture or a
+  real-repo label).
+- **Questions or ideas?** Use GitHub Discussions (maintainers: enable it under
+  Settings → Features; see [repo setup](docs/repo-setup.md)).
