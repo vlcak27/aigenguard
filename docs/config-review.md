@@ -1,8 +1,8 @@
-# Configuration security review (0.9.0)
+# Configuration security review
 
-The explicit offline command in 0.9.0 does not install, update, or change hooks.
-For development snapshots use a built wheel; the pinned CI example requires the
-0.9.0 package to be published and approved by your maintainers.
+The explicit offline review command does not install, update, or change hooks.
+For development snapshots use a built wheel; the pinned CI example requires a
+published, maintainer-approved release.
 
 ```bash
 aigenguard review --base HEAD --staged
@@ -214,7 +214,7 @@ This is a regression/demo corpus, not a claim of precision across real projects.
 ## CI integration and limits
 
 [The maintained workflow](../examples/config-review/github-actions.yml) can be copied
-to `.github/workflows/config-review.yml` after the pinned **0.9.0** wheel is published. It installs the trusted wheel before
+to `.github/workflows/config-review.yml` after the pinned release wheel is published. It installs the trusted wheel before
 checking out PR data, compares explicit base/head SHAs outside the PR directory,
 and publishes summary/artifacts without commenting on the PR. It never installs
 PR dependencies, imports PR code, or runs PR scripts. Adapt the protected base

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aigenguard"
-version = "0.9.0"
-description = "Local-first pre-commit policy guard for AI-agent repositories."
+version = "1.0.0"
+description = "Local-first, zero-dependency pre-commit guard that statically reviews AI-agent repositories for risky prompts, MCP permissions, and leaked AI/API keys."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "AigenGuard contributors" }]
@@ -13,7 +13,7 @@ license = { text = "MIT" }
 dependencies = []
 keywords = ["ai", "agents", "security", "pre-commit", "policy", "mcp", "sarif"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Intended Audience :: Information Technology",
@@ -33,6 +33,8 @@ Repository = "https://github.com/vlcak27/aigenguard"
 [project.optional-dependencies]
 dev = [
     "build>=1",
+    "coverage[toml]>=7",
+    "mypy==2.3.1",
     "pre-commit>=4",
     "pytest>=8",
     "pyyaml>=6",
@@ -54,3 +56,42 @@ target-version = "py311"
 [tool.ruff.lint]
 # Preserve the project's original Ruff rule set instead of inheriting new defaults.
 select = ["E4", "E7", "E9", "F"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+packages = ["aigenguard"]
+namespace_packages = true
+explicit_package_bases = true
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
+
+# Gradual-typing backlog. These core modules still thread dynamic
+# `dict[str, object]` shapes between detection, scanning, and reporting, which
+# predates the type-checking gate. They are parsed by mypy but not gated yet;
+# every other module in the package is checked strictly. Tighten one module at
+# a time by deleting it from this list (see CONTRIBUTING.md). Do not add new
+# modules here.
+[[tool.mypy.overrides]]
+module = [
+    "aigenguard.detectors",
+    "aigenguard.git_index",
+    "aigenguard.mcp",
+    "aigenguard.policy",
+    "aigenguard.reachability",
+    "aigenguard.review",
+    "aigenguard.runbom",
+    "aigenguard.scanner",
+]
+ignore_errors = true
+
+[tool.coverage.run]
+source = ["src/aigenguard"]
+
+[tool.coverage.report]
+show_missing = true
+# CI fails below this floor. Raise it as coverage improves; never lower it to
+# make a change pass.
+fail_under = 88

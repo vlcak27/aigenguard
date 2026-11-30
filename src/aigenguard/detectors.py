@@ -1,4 +1,4 @@
-"""Plugin-style detectors for AigenGuard v0.1."""
+"""Plugin-style detectors for AigenGuard."""
 
 from __future__ import annotations
 

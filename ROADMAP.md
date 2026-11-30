@@ -1,23 +1,26 @@
-# AigenGuard 0.9 Roadmap
+# AigenGuard Roadmap
 
-AigenGuard 0.9 completes configuration-change review in PRs: configured access,
-policy weakening, and candidate violations of the trusted base policy, with
-safe evidence, recommendations and explicit incomplete coverage.
+AigenGuard 1.0 is the first production/stable release. It builds on the 0.9
+configuration-change review work — configured access, policy weakening, and
+candidate violations of the trusted base policy, with safe evidence,
+recommendations and explicit incomplete coverage — and adds the credibility
+layer a 1.0 needs: a reproducible precision number, real demo assets, static
+type checking, and coverage reporting.
 
-Delivered for this release: Action input hardening, strict static policy keys,
-maintained wheel-based PR workflow, grouped warnings, bounded staged blob reads,
-offline demo/corpora, migration docs and release validation. Real pilot-user
-feedback and broad accuracy evidence remain future work; see the pilot protocol
-in `docs/review-pilot.md`. Publication status is recorded by GitHub/PyPI releases.
+Delivered through 0.9 and carried into 1.0: Action input hardening, strict
+static policy keys, maintained wheel-based PR workflow, grouped warnings,
+bounded staged blob reads, offline demo/corpora, migration docs and release
+validation. Real pilot-user feedback and broad accuracy evidence remain future
+work; see the pilot protocol in `docs/review-pilot.md`. Publication status is
+recorded by GitHub/PyPI releases.
 
-## 0.9 Goal
+## Goal
 
 Make AigenGuard easy to understand, evaluate, and trust as a local-first
 pre-commit policy guard for AI-agent repositories.
 
-0.9 is not a detector expansion release. The priority is clearer product
-identity, simpler docs, honest limits, stable compatibility, and visible
-precision work.
+The priority is a clear product identity, simple docs, honest limits, stable
+compatibility, and visible precision work rather than detector expansion.
 
 AgentBOM is now AigenGuard. The `agentbom` CLI and `agentbom.toml` remain supported during migration. New projects should use `aigenguard` and `aigenguard.toml`.
 

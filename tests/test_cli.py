@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from aigenguard import __version__
 from aigenguard.cli import main
 from aigenguard.github_summary import render_github_step_summary, write_github_step_summary
 from aigenguard.html_report import _table, render_html
@@ -30,7 +31,7 @@ def test_cli_version(capsys):
         main(["--version"])
 
     assert exc.value.code == 0
-    assert "aigenguard 0.9.0" in capsys.readouterr().out
+    assert f"aigenguard {__version__}" in capsys.readouterr().out
 
 
 def test_cli_help_mentions_core_workflows(capsys):
@@ -81,9 +82,10 @@ def test_project_script_uses_modern_cli_entrypoint():
     pyproject = tomllib.loads((PROJECT_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
 
     assert pyproject["project"]["name"] == "aigenguard"
-    assert (
-        pyproject["project"]["description"]
-        == "Local-first pre-commit policy guard for AI-agent repositories."
+    assert pyproject["project"]["description"] == (
+        "Local-first, zero-dependency pre-commit guard that statically reviews "
+        "AI-agent repositories for risky prompts, MCP permissions, and leaked "
+        "AI/API keys."
     )
     assert pyproject["project"]["scripts"]["aigenguard"] == "aigenguard.cli:main"
     assert pyproject["project"]["scripts"]["agentbom"] == "aigenguard.cli:main"
@@ -1078,7 +1080,7 @@ def test_cli_generates_sarif_when_requested(tmp_path):
 
     assert sarif["version"] == "2.1.0"
     assert run["tool"]["driver"]["name"] == "AigenGuard"
-    assert run["tool"]["driver"]["semanticVersion"] == "0.9.0"
+    assert run["tool"]["driver"]["semanticVersion"] == __version__
 
     assert "risk.high" in rule_ids
     assert "risk.low" in rule_ids

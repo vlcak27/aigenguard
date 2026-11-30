@@ -17,22 +17,39 @@ Run the local checks:
 
 ```bash
 ruff check .
-pytest
+mypy
+coverage run -m pytest && coverage report
 python scripts/precision_corpus.py
 python -m build
 ```
+
+Or run them all at once with the single green-path command:
+
+```bash
+make check
+```
+
+`make check` runs lint, type checking, the test suite with the coverage gate,
+and the static precision corpus — the same gates CI enforces.
 
 Git must be on PATH for hook integration tests. Install the built wheel in a
 fresh virtual environment and smoke-test `aigenguard` and `agentbom`. Ruff is
 pinned in the development extra; its explicit `E4`, `E7`, `E9`, `F` selection
 preserves the project's original lint checks across default-rule changes.
 
-You can also use the Make targets:
+### Type checking
 
-```bash
-make check
-make demo
-```
+`mypy` is configured in `pyproject.toml` and runs in CI. Most of the package is
+type-checked strictly (`check_untyped_defs`). A small set of core engine modules
+that still thread dynamic `dict[str, object]` shapes (listed under the
+`[[tool.mypy.overrides]]` backlog) are parsed but not yet gated. Improve typing
+by annotating one of those modules and deleting it from that list; do not add
+modules to it, and do not add blanket `# type: ignore` comments to pass.
+
+### Coverage
+
+CI reports test coverage and fails below the floor in `[tool.coverage.report]`.
+Raise the floor as coverage improves; never lower it to make a change pass.
 
 ## Design Rules
 

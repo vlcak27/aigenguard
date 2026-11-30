@@ -216,7 +216,7 @@ def next_steps(policy_path: str | Path) -> list[str]:
 
 
 def _high_risk_reachable_capabilities(items: object) -> list[str]:
-    values = []
+    values: list[str] = []
     seen = set()
     if not isinstance(items, list):
         return values

@@ -4,6 +4,25 @@ AigenGuard is a local-first pre-commit policy guard for AI-agent repositories.
 Its static scan is designed to be safe to run on untrusted source trees and to
 produce deterministic review signals before changes land in git.
 
+## AigenGuard's own security posture (the core design point)
+
+**AigenGuard is built to review untrusted, even attacker-controlled, source
+trees without executing them.** Reviewing an AI-agent repository should never
+mean running it. Its static scan and pre-commit guard:
+
+- never execute scanned code or import scanned modules;
+- never start MCP servers, and never run Git filters or fsmonitor programs;
+- never make network calls during a scan;
+- read one bounded, immutable snapshot — files over 1 MB and binary-looking
+  files are skipped, and symlink loops are avoided;
+- redact secret values everywhere and never store or print them.
+
+So you can point AigenGuard at a pull request from an untrusted contributor, or
+a repository you have not read, and get deterministic review signals without
+giving that code any chance to run. The one deliberate exception is
+[RunBOM](runbom.md): a separate, opt-in workflow that *intentionally* executes a
+configured command and is never part of the pre-commit guard.
+
 ## In Scope
 
 - Risky agent capabilities visible in code, prompts, and configuration.

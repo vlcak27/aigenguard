@@ -378,3 +378,26 @@ def test_precision_corpus_harness_expectations_pass():
         if not result.passed
     }
     assert failures == {}
+
+
+def test_precision_summary_matches_published_headline_metrics():
+    """Lock the headline number cited in README.md and docs/precision.md.
+
+    If the corpus grows or detector behavior changes these counts, this test
+    fails on purpose: update the fixtures and the documented numbers together.
+    """
+    summary = precision_corpus.summarize(CASES)
+
+    assert summary.total == 18
+    assert summary.benign == 10
+    assert summary.risky == 8
+    assert summary.true_positives == 8
+    assert summary.true_negatives == 10
+    assert summary.false_positives == 0
+    assert summary.false_negatives == 0
+    assert summary.precision == 1.0
+    assert summary.recall == 1.0
+    assert summary.risky_detected_by_severity == {"critical": 2, "high": 5, "medium": 1}
+    assert summary.regressions == []
+    assert summary.false_positive_cases == []
+    assert summary.false_negative_cases == []

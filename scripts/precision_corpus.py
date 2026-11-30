@@ -3,7 +3,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import argparse
+from dataclasses import dataclass, field
 import json
 from pathlib import Path
 import sys
@@ -314,7 +315,153 @@ def short_item(item: dict[str, object]) -> str:
     return text[:157] + "..."
 
 
+def has_blocking_high_or_critical(bom: dict[str, object]) -> bool:
+    """True when a scan produced a commit-blocking finding at high or critical."""
+    high = severity_rank("high")
+    for source, _item, severity in severity_items(bom):
+        if source in BLOCKING_SOURCES and severity_rank(severity) >= high:
+            return True
+    return False
+
+
+@dataclass
+class CorpusSummary:
+    total: int = 0
+    benign: int = 0
+    risky: int = 0
+    true_positives: int = 0
+    false_negatives: int = 0
+    false_positives: int = 0
+    true_negatives: int = 0
+    regressions: list[str] = field(default_factory=list)
+    risky_detected_by_severity: dict[str, int] = field(default_factory=dict)
+    false_positive_cases: list[str] = field(default_factory=list)
+    false_negative_cases: list[str] = field(default_factory=list)
+
+    @property
+    def precision(self) -> float | None:
+        denom = self.true_positives + self.false_positives
+        return self.true_positives / denom if denom else None
+
+    @property
+    def recall(self) -> float | None:
+        denom = self.true_positives + self.false_negatives
+        return self.true_positives / denom if denom else None
+
+    def headline(self) -> str:
+        def pct(value: float | None) -> str:
+            return "n/a" if value is None else f"{value * 100:.1f}%"
+
+        return (
+            f"{self.total} labelled fixtures "
+            f"({self.benign} benign, {self.risky} risky) — "
+            f"{self.false_positives} false positive(s), "
+            f"{self.false_negatives} false negative(s); "
+            f"precision {pct(self.precision)}, recall {pct(self.recall)} "
+            f"on this regression corpus."
+        )
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "total": self.total,
+            "benign": self.benign,
+            "risky": self.risky,
+            "true_positives": self.true_positives,
+            "false_negatives": self.false_negatives,
+            "false_positives": self.false_positives,
+            "true_negatives": self.true_negatives,
+            "precision": self.precision,
+            "recall": self.recall,
+            "risky_detected_by_severity": self.risky_detected_by_severity,
+            "false_positive_cases": self.false_positive_cases,
+            "false_negative_cases": self.false_negative_cases,
+            "regressions": self.regressions,
+            "headline": self.headline(),
+        }
+
+
+def summarize(
+    cases: list[dict[str, Any]] | None = None, fixture_root: Path = FIXTURE_ROOT
+) -> CorpusSummary:
+    """Compute reproducible precision metrics over the labelled corpus.
+
+    Metrics are fixture-level. A benign fixture is a false positive when it
+    produces any commit-blocking finding at high or critical severity. A risky
+    fixture is a true positive when its expected static signal is present at or
+    above its labelled minimum severity, and a false negative otherwise.
+    """
+    if cases is None:
+        cases = load_cases()
+    summary = CorpusSummary(total=len(cases))
+    for case in cases:
+        name = str(case.get("case", ""))
+        kind = case.get("kind")
+        bom = scan_fixture(case, fixture_root)
+        result = evaluate_case(case, fixture_root)
+        if not result.passed:
+            summary.regressions.append(name)
+        if kind == "good":
+            summary.benign += 1
+            if has_blocking_high_or_critical(bom):
+                summary.false_positives += 1
+                summary.false_positive_cases.append(name)
+            else:
+                summary.true_negatives += 1
+        elif kind == "bad":
+            summary.risky += 1
+            expected = [str(value) for value in case.get("expected_any", [])]
+            min_severity = str(case.get("min_severity", "none"))
+            detected = any_signal_exists(bom, expected) and severity_rank(
+                highest_severity(bom)
+            ) >= severity_rank(min_severity)
+            if detected:
+                summary.true_positives += 1
+                bucket = highest_severity(bom)
+                summary.risky_detected_by_severity[bucket] = (
+                    summary.risky_detected_by_severity.get(bucket, 0) + 1
+                )
+            else:
+                summary.false_negatives += 1
+                summary.false_negative_cases.append(name)
+    return summary
+
+
+def print_summary(summary: CorpusSummary) -> None:
+    print("")
+    print("Summary")
+    print(f"  samples:          {summary.total} ({summary.benign} benign, {summary.risky} risky)")
+    print(
+        f"  risky detected:   {summary.true_positives}/{summary.risky}"
+        f"  (false negatives: {summary.false_negatives})"
+    )
+    print(
+        f"  benign clean:     {summary.true_negatives}/{summary.benign}"
+        f"  (false positives: {summary.false_positives})"
+    )
+    if summary.risky_detected_by_severity:
+        buckets = ", ".join(
+            f"{severity}: {count}"
+            for severity, count in sorted(
+                summary.risky_detected_by_severity.items(),
+                key=lambda pair: severity_rank(pair[0]),
+                reverse=True,
+            )
+        )
+        print(f"  risky by severity: {buckets}")
+    print(f"  headline:         {summary.headline()}")
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--json",
+        dest="json_path",
+        type=Path,
+        default=None,
+        help="Also write the computed precision summary as JSON to this path.",
+    )
+    args = parser.parse_args()
+
     cases = load_cases()
     results = [evaluate_case(case) for case in cases]
 
@@ -332,6 +479,16 @@ def main() -> int:
             f"{result.case:<{case_width}}  {result.kind:<{kind_width}}  "
             f"{status:<{result_width}}  {result.highest:<{highest_width}}  "
             f"{result.expected_signal}"
+        )
+
+    summary = summarize(cases)
+    print_summary(summary)
+
+    if args.json_path is not None:
+        args.json_path.parent.mkdir(parents=True, exist_ok=True)
+        args.json_path.write_text(
+            json.dumps(summary.to_dict(), indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
         )
 
     failures = [result for result in results if not result.passed]

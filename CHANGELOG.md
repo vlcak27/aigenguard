@@ -2,6 +2,89 @@
 
 All notable changes to AigenGuard, previously AgentBOM, are documented here.
 
+## v1.0.0
+
+First production/stable release. 1.0 focuses on making AigenGuard's value
+legible and its engineering maturity visible. It does not change the
+static-only trust boundary, add runtime dependencies, or expand detectors.
+
+### Identity and versioning
+
+- Promoted to `Development Status :: 5 - Production/Stable` with a single
+  canonical `1.0.0` version across packaging, CLI `--version`, SARIF
+  `semanticVersion`, the GitHub Action examples, and documentation.
+- Adopted one crisp product identity, used verbatim in the README and the
+  package description: a local-first, zero-dependency pre-commit guard that
+  statically reviews AI-agent repositories for risky prompts, MCP permissions,
+  and leaked AI/API keys.
+- Marked the original `SPEC.md` as the historical origin spec and removed stale
+  `v0.1`/`0.9.0` version drift from forward-facing docs. Historical release and
+  pilot records (`docs/release-0.9.0.md`, `docs/review-pilot.md`, prior
+  changelog entries) are left intact.
+
+### Proof of precision
+
+- `scripts/precision_corpus.py` now computes and prints a reproducible precision
+  summary (sample count, benign/risky split, false positives/negatives, and a
+  by-severity breakdown of caught risky fixtures), with `--json` to emit the same
+  metrics as a machine-readable artifact.
+- Surfaced an honest headline near the top of the README: on the labelled
+  18-fixture corpus (10 benign, 8 risky), AigenGuard catches 8/8 risky fixtures
+  at the expected severity with 0 false-positive blocking findings — fixture-level
+  precision and recall of 100%, with explicit small-corpus caveats and a
+  methodology link.
+- Locked those exact counts with `tests/test_static_precision_corpus.py` and
+  surfaced the headline plus a JSON artifact in the Precision Corpus CI job, so
+  the number is gated, not claimed.
+
+### First-impression assets
+
+- Replaced the hand-drawn placeholder SVGs with real evidence generated from the
+  bundled `examples/mcp-risky-agent` example: a captured terminal transcript of
+  `aigenguard activate`, a blocked `git commit`, and the advisory preview that
+  explains it (Why/Fix with the secret value redacted), plus a screenshot of the
+  generated HTML report.
+- Added `scripts/generate_assets.py` to regenerate both assets reproducibly from
+  the example and a synthetic, always-redacted key canary.
+- Added a copy-paste-runnable "60-second quickstart" near the top of the README
+  that reviews a bundled risky example and returns real findings with no setup.
+
+### Engineering maturity
+
+- Added `mypy` static type checking (dev-dep, pinned `2.3.1`, configured in
+  `pyproject.toml`) wired into `make check` and CI. Most of the package is
+  checked strictly (`check_untyped_defs`); a small, explicitly listed backlog of
+  core engine modules that still thread dynamic `dict[str, object]` shapes is
+  parsed but not yet gated. Annotated several modules to shrink that backlog
+  without changing behavior; no blanket ignores.
+- Added `coverage` reporting (dev-dep) to `make check` and CI with a real,
+  gated floor in `[tool.coverage.report]` (statement coverage is ~91%).
+- Made `make check` the single green-path command (lint, type check, tests with
+  the coverage gate, and the precision corpus) and documented it in the README
+  and CONTRIBUTING.
+- Left the ruff rule set deliberately unchanged (explicit `E4`/`E7`/`E9`/`F`),
+  per the project's lint-stability rule.
+
+### Positioning
+
+- Rewrote `docs/comparison.md` around a short "when to use which" table
+  (AigenGuard vs SAST, secret scanners, MCP scanners, SBOM tools, runtime
+  sandboxes) and linked it from the README.
+- Led `docs/threat-model.md` with AigenGuard's own security posture — it reviews
+  untrusted, even attacker-controlled, trees without executing them — since that
+  is the core design point.
+- Added a short "Why this exists" framing near the top of the README tying the
+  tool to real 2025-2026 AI-agent supply-chain risk: prompts, MCP permissions,
+  and leaked AI/API keys.
+
+### Compatibility
+
+- No change to the static trust boundary, the zero-runtime-dependency policy, or
+  AgentBOM backward compatibility: the `agentbom` CLI alias, `agentbom.toml`
+  fallback, `agentbom.*` report filenames, `.agentbom/` artifacts, the
+  `src/agentbom/` import shim, and the `AGENTBOM_SKIP_HOOK` bypass alias all
+  remain supported.
+
 ## v0.9.0
 
 ### Configuration review release

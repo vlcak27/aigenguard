@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Run AigenGuard
-        uses: vlcak27/aigenguard@v0.9.0
+        uses: vlcak27/aigenguard@v1.0.0
         with:
           path: .
           # Informational mode:
@@ -78,7 +78,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Run AigenGuard
-        uses: vlcak27/aigenguard@v0.9.0
+        uses: vlcak27/aigenguard@v1.0.0
         with:
           path: .
           fail-on: none
@@ -124,7 +124,7 @@ Advisory workflow:
 
 ```yaml
 - name: Run AigenGuard
-  uses: vlcak27/aigenguard@v0.9.0
+  uses: vlcak27/aigenguard@v1.0.0
   with:
     path: .
     fail-on: none
@@ -138,7 +138,7 @@ Enforced policy workflow:
 
 ```yaml
 - name: Run AigenGuard
-  uses: vlcak27/aigenguard@v0.9.0
+  uses: vlcak27/aigenguard@v1.0.0
   with:
     path: .
     fail-on: none
@@ -152,7 +152,7 @@ Enforced policy workflow:
 AigenGuard remains static and offline in both modes. It does not execute scanned
 code, start MCP servers, call networks, or print secret values.
 
-## Configuration changes in PRs (0.9.0)
+## Configuration changes in PRs
 
 Copy the [maintained review workflow](../examples/config-review/github-actions.yml)
 after approving the pinned published scanner version. It reads base/head SHAs

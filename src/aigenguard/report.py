@@ -191,15 +191,15 @@ def _reachable_capability_section(items: list[dict[str, str]]) -> list[str]:
         lines.extend(["None detected.", ""])
         return lines
     for item in items:
-        paths = item.get("paths", [])
+        paths: object = item.get("paths", [])
         path_detail = f"; paths: {', '.join(paths)}" if isinstance(paths, list) and paths else ""
         server = item.get("mcp_server")
         server_detail = f"; MCP server: {server}" if server else ""
-        mitigations = item.get("mitigations", [])
+        mitigations: object = item.get("mitigations", [])
         mitigation_detail = ""
         if isinstance(mitigations, list) and mitigations:
             mitigation_detail = f"; mitigations: {', '.join(str(value) for value in mitigations)}"
-        rationale = item.get("rationale", [])
+        rationale: object = item.get("rationale", [])
         rationale_detail = ""
         if isinstance(rationale, list) and rationale:
             rationale_detail = f"; rationale: {'; '.join(str(reason) for reason in rationale)}"

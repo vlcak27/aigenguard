@@ -160,10 +160,10 @@ aigenguard install-hook --policy aigenguard.toml --mode confirm
 
 ### Upgrading an existing installation
 
-For the 0.9.0 release, upgrade in the Python environment used by your hook:
+To upgrade, run this in the Python environment used by your hook:
 
 ```bash
-python -m pip install --upgrade 'aigenguard==0.9.0'
+python -m pip install --upgrade aigenguard
 aigenguard --version
 cd /path/to/your/repository
 aigenguard status
@@ -330,7 +330,7 @@ Use advisory mode first:
 
 ```yaml
 - name: Run AigenGuard
-  uses: vlcak27/aigenguard@v0.9.0
+  uses: vlcak27/aigenguard@v1.0.0
   with:
     path: .
     fail-on: none
@@ -344,7 +344,7 @@ Then opt into policy enforcement:
 
 ```yaml
 - name: Run AigenGuard
-  uses: vlcak27/aigenguard@v0.9.0
+  uses: vlcak27/aigenguard@v1.0.0
   with:
     path: .
     fail-on: none
@@ -358,7 +358,7 @@ Then opt into policy enforcement:
 `fail-on` still controls repository risk threshold enforcement. `enforce-policy`
 controls only `aigenguard.toml` policy violations.
 
-## 0.9.0 strict-key upgrade
+## Strict-key policy upgrade
 
 Unknown keys inside static sections are errors. For example, `[models]`
 `deny_models = ["gpt-4"]` must become `deny = ["gpt-4"]`. Check every policy against

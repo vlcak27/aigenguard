@@ -417,10 +417,10 @@ def cli(argv: list[str] | None = None) -> int:
             if args.baseline:
                 attach_diff(bom, load_baseline_report(args.baseline))
             json_path, md_path = write_reports(bom, Path(args.output_dir), pretty=args.pretty)
-            cyclonedx_path = None
-            html_path = None
-            mermaid_path = None
-            sarif_path = None
+            cyclonedx_path: Path | None = None
+            html_path: Path | None = None
+            mermaid_path: Path | None = None
+            sarif_path: Path | None = None
             if args.cyclonedx:
                 cyclonedx_path = write_cyclonedx_report(
                     bom, Path(args.output_dir), pretty=args.pretty
@@ -439,9 +439,9 @@ def cli(argv: list[str] | None = None) -> int:
             if args.sarif:
                 sarif_path = write_sarif_report(bom, Path(args.output_dir), pretty=args.pretty)
             output_paths = [json_path, md_path]
-            for path in (cyclonedx_path, html_path, mermaid_path, sarif_path):
-                if path is not None:
-                    output_paths.append(path)
+            for report_path in (cyclonedx_path, html_path, mermaid_path, sarif_path):
+                if report_path is not None:
+                    output_paths.append(report_path)
             write_github_step_summary(bom, output_paths)
             browser_opened = False
             browser_error = None

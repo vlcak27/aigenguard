@@ -1,6 +1,7 @@
 # AigenGuard
 
-Local-first pre-commit policy guard for AI-agent repositories.
+Local-first, zero-dependency pre-commit guard that statically reviews AI-agent
+repositories for risky prompts, MCP permissions, and leaked AI/API keys.
 
 ![CI](https://github.com/vlcak27/aigenguard/actions/workflows/ci.yml/badge.svg)
 [![Precision Corpus](https://github.com/vlcak27/aigenguard/actions/workflows/precision-corpus.yml/badge.svg)](https://github.com/vlcak27/aigenguard/actions/workflows/precision-corpus.yml)
@@ -8,24 +9,65 @@ Local-first pre-commit policy guard for AI-agent repositories.
 ![Python](https://img.shields.io/pypi/pyversions/aigenguard)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-AigenGuard helps review AI-agent repositories before risky changes land in git.
-It installs a repo-local pre-commit guard and produces deterministic static
-review signals for code, prompts, MCP config, policy gaps, and AI/API credential
-context.
+## Why this exists
 
-AI-agent repos often spread important behavior across prompt files, tool
-permissions, MCP servers, and credential references. AigenGuard makes those
-changes visible in the normal commit workflow.
+AI agents now ship with prompt files, tool permissions, and MCP server configs
+that grant real capabilities — shell, filesystem, cloud, database — and they
+reference AI/API keys that leak like any other secret. In 2025–2026 that surface
+became a genuine supply-chain risk: a prompt tweak, a widened MCP permission, or
+a committed key can hand an agent far more power than a reviewer notices in a
+diff. AigenGuard makes those changes legible in the normal commit workflow,
+before they land — and it reviews that code **statically, without ever running
+it** (see the [threat model](docs/threat-model.md)).
 
-Version [0.9.0 is published on PyPI](https://pypi.org/project/aigenguard/0.9.0/).
-New here? Follow the [install → finding → fix walkthrough](docs/demo-workflow.md#configuration-review-in-five-minutes)
+> **Proof it doesn't cry wolf.** On a labelled 18-fixture regression corpus
+> (10 benign, 8 risky), AigenGuard catches **8/8 risky fixtures** at the
+> expected severity and raises **0 false-positive blocking findings** on the
+> benign ones — fixture-level precision and recall of 100%. It is a small,
+> deliberately curated corpus, not broad coverage. Reproduce in one command:
+> `python scripts/precision_corpus.py`.
+> [Methodology and caveats →](docs/precision.md#corpus-results)
+
+## 60-second quickstart
+
+```bash
+pip install aigenguard
+git clone https://github.com/vlcak27/aigenguard
+cd aigenguard
+
+# Statically review a deliberately risky bundled example.
+# Nothing in the example is executed, imported, or sent anywhere.
+aigenguard guard examples/mcp-risky-agent \
+  --policy examples/policies/strict-aigenguard.toml --mode advisory
+```
+
+You immediately get real review signals — high-risk MCP servers, risky
+reachable capabilities, and a redacted AI-key leak — each with a `Why` and a
+`Fix`. Point AigenGuard at your own repo with `aigenguard activate`, and the
+same checks run on every `git commit`:
+
+![AigenGuard activating a repo-local guard, then blocking a risky commit and explaining why, with the secret value redacted](docs/assets/blocked-commit.svg)
+
+The image above is a real capture (`aigenguard activate` → a blocked
+`git commit` → an advisory preview of the findings). Regenerate it and the HTML
+report screenshot with `python scripts/generate_assets.py`.
+
+AigenGuard installs a repo-local pre-commit guard and produces deterministic
+static review signals for code, prompts, MCP config, policy gaps, and AI/API
+credential context. For how it relates to SAST, secret scanners, and SBOM
+tools, see the [comparison](docs/comparison.md).
+
+This is the **1.0.0** release line. AigenGuard is
+[published on PyPI](https://pypi.org/project/aigenguard/); `pip install aigenguard`
+installs the latest release. New here? Follow the
+[install → finding → fix walkthrough](docs/demo-workflow.md#configuration-review-in-five-minutes)
 using the published package and a disposable demo. It is intended for developers
 reviewing supported MCP configuration in Git; it does not verify runtime access.
 
 ## Primary Workflow
 
 ```bash
-pip install aigenguard==0.9.0
+pip install aigenguard
 cd my-agent-repo
 aigenguard activate
 # Inspect the generated/reused policy before staging it.
@@ -59,7 +101,7 @@ Static findings are review signals, not exploit proof.
 - Static scans do not execute MCP servers or contact networks.
 - Secret values are redacted and must not be printed or stored.
 
-## Review configuration changes in 0.9.0
+## Review configuration changes
 
 Review what an MCP or policy change newly permits:
 
@@ -205,7 +247,7 @@ mitigation signals where static evidence is available.
 
 ## Reports
 
-![AigenGuard HTML report preview](docs/assets/html-report-preview.svg)
+![AigenGuard HTML report for the bundled mcp-risky-agent example, showing repository risk, component counts, and findings](docs/assets/html-report.png)
 
 Generate review artifacts:
 
@@ -251,7 +293,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Run AigenGuard
-        uses: vlcak27/aigenguard@v0.9.0
+        uses: vlcak27/aigenguard@v1.0.0
         with:
           path: .
           fail-on: none
@@ -323,15 +365,20 @@ RunBOM:
 
 ```bash
 pip install -e ".[dev]"
-ruff check .
-pytest
-```
-
-Or run the project check:
-
-```bash
 make check
 ```
+
+`make check` is the single green-path command. It runs, matching CI:
+
+- `ruff` lint (pinned, explicit `E4`/`E7`/`E9`/`F` rule set)
+- `mypy` static type checking (most modules strict; a small engine backlog is
+  documented in `pyproject.toml` and `CONTRIBUTING.md`)
+- the test suite under `coverage`, which fails below the floor in
+  `pyproject.toml` (currently ~91% statement coverage)
+- the static [precision corpus](docs/precision.md#corpus-results)
+
+Run any stage on its own with `make lint`, `make typecheck`, `make test`,
+`make coverage`, or `make precision`.
 
 Useful docs:
 
