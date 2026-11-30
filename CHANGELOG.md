@@ -6,6 +6,12 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
 
 ### Adoption and discoverability
 
+- Added a `Dockerfile` (zero-dep package + git, non-root) and a `docker.yml`
+  workflow that publishes `ghcr.io/vlcak27/aigenguard` on release, plus
+  `docs/docker.md`. Added `src/aigenguard/__main__.py` so `python -m aigenguard`
+  works and the container entrypoint is robust.
+- Added a Homebrew formula (`homebrew/aigenguard.rb`, zero resource stanzas since
+  there are no runtime deps) and `docs/homebrew.md` tap checklist.
 - Added `.pre-commit-hooks.yaml` so pre-commit-framework users can adopt
   AigenGuard in one `.pre-commit-config.yaml` entry. The hook runs
   `aigenguard guard --staged --mode enforce` against a committed

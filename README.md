@@ -130,6 +130,10 @@ jobs:
 See the [full Action options](docs/github-action.md) and the
 [Marketplace publishing checklist](docs/marketplace-publish.md).
 
+**Also available:** [Docker](docs/docker.md)
+(`docker run --rm -v "$PWD:/repo:ro" ghcr.io/vlcak27/aigenguard scan /repo --pretty`)
+and [Homebrew](docs/homebrew.md) (`brew install vlcak27/aigenguard/aigenguard`).
+
 > **Versions.** `uvx aigenguard` runs the latest build published to
 > [PyPI](https://pypi.org/project/aigenguard/) today. The pinned `v1.0.0` in the
 > pre-commit and Action examples is the release that first ships the pre-commit
