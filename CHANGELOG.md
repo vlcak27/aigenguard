@@ -4,6 +4,20 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
 
 ## Unreleased
 
+### Adoption and discoverability
+
+- Added `.pre-commit-hooks.yaml` so pre-commit-framework users can adopt
+  AigenGuard in one `.pre-commit-config.yaml` entry. The hook is advisory until a
+  committed `aigenguard.toml` policy exists, then blocks violations; it never
+  executes or imports scanned code.
+- Documented zero-install usage with `uvx aigenguard ...` / `pipx run
+  aigenguard ...` and a six-line GitHub Actions snippet, in a new README "Three
+  ways to adopt" section.
+- Sharpened the Action `description` and added `docs/marketplace-publish.md`, a
+  maintainer checklist for the PyPI release and the GitHub Actions Marketplace
+  listing (including deleting the stale `v1`/`v1.0.1` tags that point at an old
+  0.1.1 commit).
+
 ### Real-world validation and detector precision
 
 - Added a reproducible real-world validation corpus

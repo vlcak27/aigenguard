@@ -78,6 +78,54 @@ installs the latest release. New here? Follow the
 using the published package and a disposable demo. It is intended for developers
 reviewing supported MCP configuration in Git; it does not verify runtime access.
 
+## Three ways to adopt (each ~30 seconds, no lock-in)
+
+AigenGuard never executes or imports your code in any of these.
+
+**1. Run it with no install** — via [uv](https://docs.astral.sh/uv/) or
+[pipx](https://pipx.pypa.io/):
+
+```bash
+uvx aigenguard scan . --pretty          # or: pipx run aigenguard scan . --pretty
+```
+
+**2. Pre-commit framework** — add this to your `.pre-commit-config.yaml`, then
+run `pre-commit install`:
+
+```yaml
+repos:
+  - repo: https://github.com/vlcak27/aigenguard
+    rev: v1.0.0
+    hooks:
+      - id: aigenguard
+```
+
+The hook is **advisory** (never blocks) until you add a policy — generate one
+with `uvx aigenguard scan . --suggest-policy aigenguard.toml`, review it, and
+commit it. After that it blocks commits that violate the policy.
+
+**3. GitHub Actions** — six lines in `.github/workflows/aigenguard.yml`:
+
+```yaml
+name: AigenGuard
+on: [pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vlcak27/aigenguard@v1.0.0
+```
+
+See the [full Action options](docs/github-action.md) and the
+[Marketplace publishing checklist](docs/marketplace-publish.md).
+
+> **Versions.** `uvx aigenguard` runs the latest build published to
+> [PyPI](https://pypi.org/project/aigenguard/) today. The pinned `v1.0.0` in the
+> pre-commit and Action examples is the release that first ships the pre-commit
+> hook; publishing it (tag + PyPI + Marketplace) is a maintainer step tracked in
+> [docs/marketplace-publish.md](docs/marketplace-publish.md).
+
 ## Primary Workflow
 
 ```bash

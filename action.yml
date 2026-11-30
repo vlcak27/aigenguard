@@ -1,6 +1,6 @@
 name: "AigenGuard AI Agent Policy Guard"
 
-description: "Local-first pre-commit policy guard for AI-agent repositories."
+description: "Statically review AI-agent repositories for risky prompts, MCP permissions, and leaked AI/API keys. No code execution; SARIF + HTML output."
 
 branding:
   icon: shield
