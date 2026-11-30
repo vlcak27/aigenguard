@@ -1,7 +1,7 @@
 # Review stabilization and first-use guide
 
-This guide targets 0.9.0. Development snapshots use a built wheel; published
-installation requires the matching PyPI release.
+This guide targets the current 1.0 release line. Development snapshots use a
+built wheel; published installation requires the matching PyPI release.
 
 ## First run
 
@@ -125,7 +125,7 @@ safe. No omission check was removed to improve the success rate.
 
 The explicit command is suitable for supervised pilots. The native Windows CI
 job runs review security tests, both corpora, offline demo and isolated-wheel
-validation; release 0.9.0 also includes native staged-guard regressions. Check the
+validation; the release also includes native staged-guard regressions. Check the
 exact release SHA's workflow results rather than inferring support from POSIX
 path simulations. Runtime enforcement, client Roots, arbitrary secret recognition
 and broad real-world accuracy remain outside verified claims. See

@@ -57,8 +57,8 @@ without human review.
 RunBOM is separate and intentionally executes a configured/autodetected command;
 it is experimental instrumentation, not a sandbox or runtime enforcement.
 
-In 0.9.0, Action inputs pass through environment variables and quoted arguments;
-unknown enum/boolean values are rejected. Earlier direct shell interpolation
+AigenGuard Action inputs pass through environment variables and quoted
+arguments; unknown enum/boolean values are rejected. Earlier direct shell interpolation
 could execute commands **if an untrusted party could influence an Action input**.
 Static policy sections now reject unknown keys rather than silently ignoring
 misspelled restrictions. Error messages identify the known section without

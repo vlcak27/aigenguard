@@ -2,6 +2,34 @@
 
 All notable changes to AigenGuard, previously AgentBOM, are documented here.
 
+## v1.0.0
+
+First production/stable release. 1.0 focuses on making AigenGuard's value
+legible and its engineering maturity visible. It does not change the
+static-only trust boundary, add runtime dependencies, or expand detectors.
+
+### Identity and versioning
+
+- Promoted to `Development Status :: 5 - Production/Stable` with a single
+  canonical `1.0.0` version across packaging, CLI `--version`, SARIF
+  `semanticVersion`, the GitHub Action examples, and documentation.
+- Adopted one crisp product identity, used verbatim in the README and the
+  package description: a local-first, zero-dependency pre-commit guard that
+  statically reviews AI-agent repositories for risky prompts, MCP permissions,
+  and leaked AI/API keys.
+- Marked the original `SPEC.md` as the historical origin spec and removed stale
+  `v0.1`/`0.9.0` version drift from forward-facing docs. Historical release and
+  pilot records (`docs/release-0.9.0.md`, `docs/review-pilot.md`, prior
+  changelog entries) are left intact.
+
+### Compatibility
+
+- No change to the static trust boundary, the zero-runtime-dependency policy, or
+  AgentBOM backward compatibility: the `agentbom` CLI alias, `agentbom.toml`
+  fallback, `agentbom.*` report filenames, `.agentbom/` artifacts, the
+  `src/agentbom/` import shim, and the `AGENTBOM_SKIP_HOOK` bypass alias all
+  remain supported.
+
 ## v0.9.0
 
 ### Configuration review release

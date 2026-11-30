@@ -3,16 +3,16 @@
 ## Configuration review in five minutes
 
 For developers reviewing supported JSON MCP configurations in Git repositories.
-This walkthrough uses the **published 0.9.0 package** and the existing release
+This walkthrough uses the **latest published package** and the existing release
 demo. Python 3.11+, Git, a POSIX shell and network access for installation are
 prerequisites. Five minutes is a design goal, not a measured novice-user result.
 Nothing below starts an MCP server. Use a fresh empty directory:
 
 ```bash
-git clone --depth 1 --branch v0.9.0 https://github.com/vlcak27/aigenguard.git tool-source
+git clone --depth 1 https://github.com/vlcak27/aigenguard.git tool-source
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --only-binary=:all: aigenguard==0.9.0
+python -m pip install aigenguard
 python tool-source/scripts/demo_config_review.py --output-dir demo
 cd demo/repository
 aigenguard review --base HEAD --staged --fail-on high

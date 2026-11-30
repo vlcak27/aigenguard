@@ -1,4 +1,4 @@
-"""Repository scanner for AigenGuard v0.1."""
+"""Repository scanner for AigenGuard."""
 
 from __future__ import annotations
 

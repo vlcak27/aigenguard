@@ -1,6 +1,15 @@
-# AigenGuard v0.1 Specification
+# AigenGuard Origin Specification (historical)
 
-AigenGuard is an open-source CLI tool that creates a bill of materials for AI agents.
+> **Historical document.** This is the original v0.1 specification that the
+> project started from, kept for provenance. AigenGuard has since grown into a
+> local-first, zero-dependency pre-commit guard that statically reviews
+> AI-agent repositories for risky prompts, MCP permissions, and leaked AI/API
+> keys. For the current product, see [README.md](README.md),
+> [ARCHITECTURE.md](ARCHITECTURE.md), and [docs/](docs/). The scope below
+> reflects the earliest release, not the current 1.0 feature set.
+
+AigenGuard began as an open-source CLI tool that builds a static inventory
+("bill of materials") for AI agents.
 
 AgentBOM has been renamed to AigenGuard. The `agentbom` CLI remains a
 compatibility alias, and `agentbom.toml` remains a compatibility fallback. New

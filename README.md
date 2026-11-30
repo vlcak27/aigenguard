@@ -1,6 +1,7 @@
 # AigenGuard
 
-Local-first pre-commit policy guard for AI-agent repositories.
+Local-first, zero-dependency pre-commit guard that statically reviews AI-agent
+repositories for risky prompts, MCP permissions, and leaked AI/API keys.
 
 ![CI](https://github.com/vlcak27/aigenguard/actions/workflows/ci.yml/badge.svg)
 [![Precision Corpus](https://github.com/vlcak27/aigenguard/actions/workflows/precision-corpus.yml/badge.svg)](https://github.com/vlcak27/aigenguard/actions/workflows/precision-corpus.yml)
@@ -17,15 +18,17 @@ AI-agent repos often spread important behavior across prompt files, tool
 permissions, MCP servers, and credential references. AigenGuard makes those
 changes visible in the normal commit workflow.
 
-Version [0.9.0 is published on PyPI](https://pypi.org/project/aigenguard/0.9.0/).
-New here? Follow the [install → finding → fix walkthrough](docs/demo-workflow.md#configuration-review-in-five-minutes)
+This is the **1.0.0** release line. AigenGuard is
+[published on PyPI](https://pypi.org/project/aigenguard/); `pip install aigenguard`
+installs the latest release. New here? Follow the
+[install → finding → fix walkthrough](docs/demo-workflow.md#configuration-review-in-five-minutes)
 using the published package and a disposable demo. It is intended for developers
 reviewing supported MCP configuration in Git; it does not verify runtime access.
 
 ## Primary Workflow
 
 ```bash
-pip install aigenguard==0.9.0
+pip install aigenguard
 cd my-agent-repo
 aigenguard activate
 # Inspect the generated/reused policy before staging it.
@@ -59,7 +62,7 @@ Static findings are review signals, not exploit proof.
 - Static scans do not execute MCP servers or contact networks.
 - Secret values are redacted and must not be printed or stored.
 
-## Review configuration changes in 0.9.0
+## Review configuration changes
 
 Review what an MCP or policy change newly permits:
 
@@ -251,7 +254,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Run AigenGuard
-        uses: vlcak27/aigenguard@v0.9.0
+        uses: vlcak27/aigenguard@v1.0.0
         with:
           path: .
           fail-on: none
