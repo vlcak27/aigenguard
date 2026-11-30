@@ -20,13 +20,26 @@ diff. AigenGuard makes those changes legible in the normal commit workflow,
 before they land — and it reviews that code **statically, without ever running
 it** (see the [threat model](docs/threat-model.md)).
 
-> **Proof it doesn't cry wolf.** On a labelled 18-fixture regression corpus
-> (10 benign, 8 risky), AigenGuard catches **8/8 risky fixtures** at the
-> expected severity and raises **0 false-positive blocking findings** on the
-> benign ones — fixture-level precision and recall of 100%. It is a small,
-> deliberately curated corpus, not broad coverage. Reproduce in one command:
+**Two honest accuracy signals — measured, not claimed.**
+
+> **Synthetic regression corpus (detector stability).** On a labelled,
+> self-authored **18-fixture** corpus (10 benign, 8 risky), AigenGuard catches
+> **8/8 risky fixtures** at the expected severity with **0 false-positive
+> blocking findings**. This is a small, synthetic regression gate — not broad
+> coverage, and not a real-world accuracy estimate. Reproduce:
 > `python scripts/precision_corpus.py`.
-> [Methodology and caveats →](docs/precision.md#corpus-results)
+> [Methodology →](docs/precision.md#corpus-results)
+
+> **Real-world sampled run (false-positive reality).** Static-scanning **5
+> pinned real public AI-agent repos** (MCP servers, CrewAI examples, LangGraph,
+> OpenAI Agents SDK, MCP Python SDK) found **0 real credential leaks** — and
+> exposed that the secret-leak heuristic was very noisy: **357** findings, a
+> 62-finding hand-triaged sample **~100% false positives**. Tightening the
+> detectors cut that to **5** (4 residual false positives in test
+> fixtures/docstrings, 1 correctly flagged but *public* key). We report this
+> openly: secret-leak findings are review signals, not a secret scanner.
+> Reproduce: `python scripts/realworld_corpus.py`.
+> [Methodology and triage →](benchmarks/realworld/README.md)
 
 ## 60-second quickstart
 
@@ -54,8 +67,9 @@ report screenshot with `python scripts/generate_assets.py`.
 
 AigenGuard installs a repo-local pre-commit guard and produces deterministic
 static review signals for code, prompts, MCP config, policy gaps, and AI/API
-credential context. For how it relates to SAST, secret scanners, and SBOM
-tools, see the [comparison](docs/comparison.md).
+credential context. See [what it catches that Semgrep/Gitleaks/SAST do
+not](docs/novelty.md), with worked examples, and how it relates to those tools
+in the [comparison](docs/comparison.md).
 
 This is the **1.0.0** release line. AigenGuard is
 [published on PyPI](https://pypi.org/project/aigenguard/); `pip install aigenguard`
@@ -386,7 +400,9 @@ Useful docs:
 - [CONTRIBUTING.md](CONTRIBUTING.md)
 - [SECURITY.md](SECURITY.md)
 - [ARCHITECTURE.md](ARCHITECTURE.md)
-- [Precision](docs/precision.md)
+- [Precision (synthetic corpus)](docs/precision.md)
+- [Real-world validation](benchmarks/realworld/README.md)
+- [Novelty: vs Semgrep/Gitleaks/SAST](docs/novelty.md)
 - [Threat model](docs/threat-model.md)
 - [Comparison](docs/comparison.md)
 - [Agent risk taxonomy](docs/agent-risk-taxonomy.md)

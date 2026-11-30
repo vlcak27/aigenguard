@@ -1,0 +1,32 @@
+[
+  {
+    "name": "modelcontextprotocol/servers",
+    "url": "https://github.com/modelcontextprotocol/servers.git",
+    "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+    "why": "Official MCP reference servers: MCP configs, prompts, and TypeScript/Python tool code."
+  },
+  {
+    "name": "crewAIInc/crewAI-examples",
+    "url": "https://github.com/crewAIInc/crewAI-examples.git",
+    "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+    "why": "Official CrewAI example agents: agents, tasks, tools, and provider/model usage (the framework monorepo is too large to scan quickly)."
+  },
+  {
+    "name": "langchain-ai/langgraph",
+    "url": "https://github.com/langchain-ai/langgraph.git",
+    "commit": "3e3dbd42c5329dd404669ccd923c005c814bee3a",
+    "why": "Widely used agent-orchestration framework with example graphs and tools."
+  },
+  {
+    "name": "openai/openai-agents-python",
+    "url": "https://github.com/openai/openai-agents-python.git",
+    "commit": "cfc8872dce04bcd66a50aaf7c91731591d93c94d",
+    "why": "OpenAI Agents SDK: agent definitions, tools, and MCP integration examples."
+  },
+  {
+    "name": "modelcontextprotocol/python-sdk",
+    "url": "https://github.com/modelcontextprotocol/python-sdk.git",
+    "commit": "77001c96f9507be0f4d009b83210a384a5e08bda",
+    "why": "Official MCP Python SDK: server/client code and MCP examples."
+  }
+]

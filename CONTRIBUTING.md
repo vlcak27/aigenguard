@@ -70,6 +70,30 @@ Raise the floor as coverage improves; never lower it to make a change pass.
 - add a narrowly scoped framework, provider, or model pattern
 - improve SARIF rule help text
 
+## Growing the corpora
+
+AigenGuard has two accuracy corpora, reported separately and never conflated:
+
+- **Synthetic precision corpus** (`tests/fixtures/precision/`, run by
+  `scripts/precision_corpus.py`) — small, self-authored fixtures that keep
+  detector behaviour stable. To add a case: add the fixture directory, add an
+  entry to `tests/fixtures/precision/cases.json`, and update the expected counts
+  in `tests/test_static_precision_corpus.py` and the numbers quoted in
+  `docs/precision.md` and the README. It is a regression gate, not a real-world
+  estimate — never describe it as one.
+- **Real-world corpus** (`benchmarks/realworld/`, run by
+  `scripts/realworld_corpus.py`) — static scans of pinned real public
+  repositories. To add a repository: pin a commit in `repos.json`, run the
+  harness with `--dump-findings`, **read each flagged source line yourself**, and
+  record your verdict (`true_positive` / `false_positive` / `needs_context`) with
+  a short **sanitized** note in `labels.json`. Never copy a real secret value
+  into a label; for a true positive, describe its shape. Do not label a finding
+  you have not read. Regenerate `results.json` with `--json`.
+
+When either corpus changes, update every accuracy number it feeds (README and
+docs), and keep each number tagged with its sample size and whether it is
+synthetic or real-world.
+
 ## Detector Changes
 
 Detector changes should include tests that cover:

@@ -1,0 +1,112 @@
+{
+  "label_score": {
+    "false_positive": 4,
+    "false_positive_rate": 1.0,
+    "labeled": 5,
+    "needs_context": 1,
+    "precision": 0.0,
+    "true_positive": 0
+  },
+  "repo_summaries": [
+    {
+      "counts": {
+        "capabilities": 86,
+        "frameworks": 1,
+        "mcp_servers": 1,
+        "models": 1,
+        "prompts": 2,
+        "providers": 10,
+        "reachable_capabilities": 83,
+        "risks": 2,
+        "secret_leak_findings": 0,
+        "secret_references": 94
+      },
+      "repo": "modelcontextprotocol/servers",
+      "risk_severity": "critical",
+      "secret_leak_by_category": {}
+    },
+    {
+      "counts": {
+        "capabilities": 35,
+        "frameworks": 114,
+        "mcp_servers": 0,
+        "models": 10,
+        "prompts": 0,
+        "providers": 13,
+        "reachable_capabilities": 135,
+        "risks": 2,
+        "secret_leak_findings": 0,
+        "secret_references": 119
+      },
+      "repo": "crewAIInc/crewAI-examples",
+      "risk_severity": "critical",
+      "secret_leak_by_category": {}
+    },
+    {
+      "counts": {
+        "capabilities": 135,
+        "frameworks": 672,
+        "mcp_servers": 0,
+        "models": 10,
+        "prompts": 1,
+        "providers": 62,
+        "reachable_capabilities": 207,
+        "risks": 3,
+        "secret_leak_findings": 1,
+        "secret_references": 130
+      },
+      "repo": "langchain-ai/langgraph",
+      "risk_severity": "critical",
+      "secret_leak_by_category": {
+        "api_key": 1
+      }
+    },
+    {
+      "counts": {
+        "capabilities": 219,
+        "frameworks": 305,
+        "mcp_servers": 0,
+        "models": 187,
+        "prompts": 5,
+        "providers": 540,
+        "reachable_capabilities": 10544,
+        "risks": 2,
+        "secret_leak_findings": 3,
+        "secret_references": 988
+      },
+      "repo": "openai/openai-agents-python",
+      "risk_severity": "critical",
+      "secret_leak_by_category": {
+        "api_key": 3
+      }
+    },
+    {
+      "counts": {
+        "capabilities": 204,
+        "frameworks": 3,
+        "mcp_servers": 0,
+        "models": 15,
+        "prompts": 3,
+        "providers": 13,
+        "reachable_capabilities": 1797,
+        "risks": 2,
+        "secret_leak_findings": 1,
+        "secret_references": 505
+      },
+      "repo": "modelcontextprotocol/python-sdk",
+      "risk_severity": "critical",
+      "secret_leak_by_category": {
+        "token": 1
+      }
+    }
+  ],
+  "scanned": [
+    "crewAIInc/crewAI-examples",
+    "langchain-ai/langgraph",
+    "modelcontextprotocol/python-sdk",
+    "modelcontextprotocol/servers",
+    "openai/openai-agents-python"
+  ],
+  "triage_candidate_findings": 5,
+  "unavailable": []
+}

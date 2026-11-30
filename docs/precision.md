@@ -50,7 +50,10 @@ As of the 1.0.0 release line the corpus contains **18 labelled fixtures**
   (2 critical, 5 high, 1 medium) — **0 false negatives**;
 - raises **0 false-positive blocking findings** on the 10 benign fixtures.
 
-That is fixture-level precision 100% and recall 100% on this regression corpus.
+That is fixture-level precision and recall of 100% on this small (18-fixture),
+synthetic regression corpus — a stability gate, not a real-world accuracy
+estimate. For real-world false-positive behaviour see the
+[real-world corpus](../benchmarks/realworld/README.md).
 A benign fixture counts as a false positive when it produces any commit-blocking
 finding (policy violation, policy-gap finding, or redacted secret leak) at high
 or critical severity; a risky fixture counts as caught when its expected static
