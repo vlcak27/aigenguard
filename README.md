@@ -89,10 +89,16 @@ AigenGuard never executes or imports your code in any of these.
 uvx aigenguard scan . --pretty          # or: pipx run aigenguard scan . --pretty
 ```
 
-**2. Pre-commit framework** — add this to your `.pre-commit-config.yaml`, then
-run `pre-commit install`:
+**2. Pre-commit framework** — first create and commit a policy (one time), then
+add the hook:
+
+```bash
+uvx aigenguard scan . --suggest-policy aigenguard.toml   # review, then:
+git add aigenguard.toml
+```
 
 ```yaml
+# .pre-commit-config.yaml
 repos:
   - repo: https://github.com/vlcak27/aigenguard
     rev: v1.0.0
@@ -100,9 +106,8 @@ repos:
       - id: aigenguard
 ```
 
-The hook is **advisory** (never blocks) until you add a policy — generate one
-with `uvx aigenguard scan . --suggest-policy aigenguard.toml`, review it, and
-commit it. After that it blocks commits that violate the policy.
+Run `pre-commit install`. The hook scans the staged commit against
+`aigenguard.toml`, blocks commits that violate it, and writes no files.
 
 **3. GitHub Actions** — six lines in `.github/workflows/aigenguard.yml`:
 

@@ -7,8 +7,9 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
 ### Adoption and discoverability
 
 - Added `.pre-commit-hooks.yaml` so pre-commit-framework users can adopt
-  AigenGuard in one `.pre-commit-config.yaml` entry. The hook is advisory until a
-  committed `aigenguard.toml` policy exists, then blocks violations; it never
+  AigenGuard in one `.pre-commit-config.yaml` entry. The hook runs
+  `aigenguard guard --staged --mode enforce` against a committed
+  `aigenguard.toml`, blocks violating commits, writes no files, and never
   executes or imports scanned code.
 - Documented zero-install usage with `uvx aigenguard ...` / `pipx run
   aigenguard ...` and a six-line GitHub Actions snippet, in a new README "Three
