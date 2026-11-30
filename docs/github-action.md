@@ -169,3 +169,31 @@ passed through environment variables and quoted arguments; booleans require
 `true`/`false` and `fail-on` requires a documented severity or `none`. Report paths
 may contain spaces and quotes. Existing policy enforcement still fails the job
 even when `fail-on: none` is selected.
+
+## PR comments (opt-in)
+
+Set `pr-comment: true` to post the scan report as a pull-request comment that
+updates in place on each run (no comment spam). It uses the workflow's own
+`GITHUB_TOKEN`, so grant `pull-requests: write`:
+
+```yaml
+name: AigenGuard
+on: [pull_request]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vlcak27/aigenguard@v1.0.0
+        with:
+          fail-on: none      # comment without failing the check, if you prefer
+          pr-comment: true
+```
+
+The comment is the generated Markdown report behind a `<details>` block, with the
+repository risk summary on top and a footer noting the scan is static-only. The
+scan itself is unchanged — it never executes or imports your code; only the
+already-generated report is posted, by your own CI token.

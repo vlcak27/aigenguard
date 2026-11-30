@@ -54,6 +54,18 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
   conference CFP abstracts — all with an integrity preamble (disclose authorship,
   real numbers only, no fake engagement).
 
+### In-PR results and badge
+
+- Added an opt-in `pr-comment` input to the GitHub Action: on `pull_request`
+  events it posts (and updates in place, by marker) the generated Markdown report
+  as a PR comment, using the workflow's own `GITHUB_TOKEN`. The scan stays
+  static-only — only the already-generated report is posted; no new runtime
+  dependency, and the fail-on step remains last. Documented in
+  `docs/github-action.md`.
+- Added a "Guarded by AigenGuard" badge (`docs/assets/guarded-by-aigenguard.svg`
+  + shields snippet) and `docs/badge.md`, with an explicit honesty rule: only
+  display it on repos that actually run AigenGuard.
+
 ### Real-world validation and detector precision
 
 - Added a reproducible real-world validation corpus

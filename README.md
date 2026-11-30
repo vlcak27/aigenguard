@@ -127,12 +127,18 @@ jobs:
       - uses: vlcak27/aigenguard@v1.0.0
 ```
 
-See the [full Action options](docs/github-action.md) and the
+Add `with: { pr-comment: true }` (and `permissions: pull-requests: write`) to
+post the review as a PR comment that updates in place. See the
+[full Action options](docs/github-action.md) and the
 [Marketplace publishing checklist](docs/marketplace-publish.md).
 
 **Also available:** [Docker](docs/docker.md)
 (`docker run --rm -v "$PWD:/repo:ro" ghcr.io/vlcak27/aigenguard scan /repo --pretty`)
 and [Homebrew](docs/homebrew.md) (`brew install vlcak27/aigenguard/aigenguard`).
+
+Running AigenGuard? Show the
+[![Guarded by AigenGuard](https://img.shields.io/badge/guarded%20by-AigenGuard-3fb950)](docs/badge.md)
+badge (honest use only — see [docs/badge.md](docs/badge.md)).
 
 > **Versions.** `uvx aigenguard` runs the latest build published to
 > [PyPI](https://pypi.org/project/aigenguard/) today. The pinned `v1.0.0` in the
