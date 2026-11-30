@@ -42,6 +42,11 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
   lists (awesome-mcp-security, awesome-llm-security, awesome-ai-security,
   awesome-devsecops, the pre-commit.com registry), each with the target repo,
   exact entry text, and a "verify before submitting" note. A human opens the PRs.
+- Added a static, zero-dependency GitHub Pages landing page (`docs/index.html`
+  + `docs/.nojekyll`) with the pitch, real demo, both honest accuracy figures,
+  install options, and a comparison table, tuned (honestly) for queries like
+  "MCP security scanner" and "AI agent pre-commit security". `docs/seo.md`
+  records the target keywords, their placement, and how to enable Pages.
 
 ### Real-world validation and detector precision
 
