@@ -37,6 +37,18 @@ static-only trust boundary, add runtime dependencies, or expand detectors.
   surfaced the headline plus a JSON artifact in the Precision Corpus CI job, so
   the number is gated, not claimed.
 
+### First-impression assets
+
+- Replaced the hand-drawn placeholder SVGs with real evidence generated from the
+  bundled `examples/mcp-risky-agent` example: a captured terminal transcript of
+  `aigenguard activate`, a blocked `git commit`, and the advisory preview that
+  explains it (Why/Fix with the secret value redacted), plus a screenshot of the
+  generated HTML report.
+- Added `scripts/generate_assets.py` to regenerate both assets reproducibly from
+  the example and a synthetic, always-redacted key canary.
+- Added a copy-paste-runnable "60-second quickstart" near the top of the README
+  that reviews a bundled risky example and returns real findings with no setup.
+
 ### Compatibility
 
 - No change to the static trust boundary, the zero-runtime-dependency policy, or

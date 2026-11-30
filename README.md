@@ -17,6 +17,30 @@ repositories for risky prompts, MCP permissions, and leaked AI/API keys.
 > `python scripts/precision_corpus.py`.
 > [Methodology and caveats →](docs/precision.md#corpus-results)
 
+## 60-second quickstart
+
+```bash
+pip install aigenguard
+git clone https://github.com/vlcak27/aigenguard
+cd aigenguard
+
+# Statically review a deliberately risky bundled example.
+# Nothing in the example is executed, imported, or sent anywhere.
+aigenguard guard examples/mcp-risky-agent \
+  --policy examples/policies/strict-aigenguard.toml --mode advisory
+```
+
+You immediately get real review signals — high-risk MCP servers, risky
+reachable capabilities, and a redacted AI-key leak — each with a `Why` and a
+`Fix`. Point AigenGuard at your own repo with `aigenguard activate`, and the
+same checks run on every `git commit`:
+
+![AigenGuard activating a repo-local guard, then blocking a risky commit and explaining why, with the secret value redacted](docs/assets/blocked-commit.svg)
+
+The image above is a real capture (`aigenguard activate` → a blocked
+`git commit` → an advisory preview of the findings). Regenerate it and the HTML
+report screenshot with `python scripts/generate_assets.py`.
+
 AigenGuard helps review AI-agent repositories before risky changes land in git.
 It installs a repo-local pre-commit guard and produces deterministic static
 review signals for code, prompts, MCP config, policy gaps, and AI/API credential
@@ -216,7 +240,7 @@ mitigation signals where static evidence is available.
 
 ## Reports
 
-![AigenGuard HTML report preview](docs/assets/html-report-preview.svg)
+![AigenGuard HTML report for the bundled mcp-risky-agent example, showing repository risk, component counts, and findings](docs/assets/html-report.png)
 
 Generate review artifacts:
 
