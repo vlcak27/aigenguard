@@ -1,10 +1,19 @@
 # AigenGuard
 
 Local-first, zero-dependency pre-commit guard that statically reviews AI-agent
-repositories for risky prompts, MCP permissions, and leaked AI/API keys.
+repositories for risky prompts, MCP permissions, and leaked AI/API keys — before
+they land in git.
+
+<!-- TODO(maintainer): this is a real static capture. For an animated version,
+     export the committed cast to a GIF and swap the image below:
+       agg docs/assets/demo.cast docs/assets/demo.gif   # github.com/asciinema/agg
+     (or upload docs/assets/demo.cast to asciinema.org and embed the player).
+     Regenerate the capture + cast with: python scripts/generate_assets.py -->
+![AigenGuard installing a repo-local guard, then blocking a risky commit and explaining why, with the secret value redacted](docs/assets/blocked-commit.svg)
 
 ![CI](https://github.com/vlcak27/aigenguard/actions/workflows/ci.yml/badge.svg)
 [![Precision Corpus](https://github.com/vlcak27/aigenguard/actions/workflows/precision-corpus.yml/badge.svg)](https://github.com/vlcak27/aigenguard/actions/workflows/precision-corpus.yml)
+![Coverage](https://img.shields.io/badge/coverage-91%25-brightgreen)
 ![PyPI](https://img.shields.io/pypi/v/aigenguard)
 ![Python](https://img.shields.io/pypi/pyversions/aigenguard)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -57,13 +66,9 @@ aigenguard guard examples/mcp-risky-agent \
 You immediately get real review signals — high-risk MCP servers, risky
 reachable capabilities, and a redacted AI-key leak — each with a `Why` and a
 `Fix`. Point AigenGuard at your own repo with `aigenguard activate`, and the
-same checks run on every `git commit`:
-
-![AigenGuard activating a repo-local guard, then blocking a risky commit and explaining why, with the secret value redacted](docs/assets/blocked-commit.svg)
-
-The image above is a real capture (`aigenguard activate` → a blocked
-`git commit` → an advisory preview of the findings). Regenerate it and the HTML
-report screenshot with `python scripts/generate_assets.py`.
+same checks run on every `git commit` — that is exactly the capture at the top
+of this README (a real `activate` → blocked `git commit` → findings preview,
+regenerated with `python scripts/generate_assets.py`).
 
 AigenGuard installs a repo-local pre-commit guard and produces deterministic
 static review signals for code, prompts, MCP config, policy gaps, and AI/API

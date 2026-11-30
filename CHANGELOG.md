@@ -18,6 +18,13 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
   maintainer checklist for the PyPI release and the GitHub Actions Marketplace
   listing (including deleting the stale `v1`/`v1.0.1` tags that point at an old
   0.1.1 commit).
+- Put the real blocked-commit capture at the very top of the README, added a
+  coverage badge, and generated a reproducible asciinema cast
+  (`docs/assets/demo.cast`, via `scripts/generate_assets.py`) with a documented
+  one-command GIF export for the maintainer.
+- Added a committed 1280x640 social-preview image (`docs/assets/og-image.png`,
+  via `scripts/generate_og_image.py`) and `docs/repo-setup.md` (GitHub About
+  text, Topics, and where to upload the social image).
 
 ### Real-world validation and detector precision
 
