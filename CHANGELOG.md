@@ -65,6 +65,18 @@ static-only trust boundary, add runtime dependencies, or expand detectors.
 - Left the ruff rule set deliberately unchanged (explicit `E4`/`E7`/`E9`/`F`),
   per the project's lint-stability rule.
 
+### Positioning
+
+- Rewrote `docs/comparison.md` around a short "when to use which" table
+  (AigenGuard vs SAST, secret scanners, MCP scanners, SBOM tools, runtime
+  sandboxes) and linked it from the README.
+- Led `docs/threat-model.md` with AigenGuard's own security posture — it reviews
+  untrusted, even attacker-controlled, trees without executing them — since that
+  is the core design point.
+- Added a short "Why this exists" framing near the top of the README tying the
+  tool to real 2025-2026 AI-agent supply-chain risk: prompts, MCP permissions,
+  and leaked AI/API keys.
+
 ### Compatibility
 
 - No change to the static trust boundary, the zero-runtime-dependency policy, or

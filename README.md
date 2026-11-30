@@ -9,6 +9,17 @@ repositories for risky prompts, MCP permissions, and leaked AI/API keys.
 ![Python](https://img.shields.io/pypi/pyversions/aigenguard)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+## Why this exists
+
+AI agents now ship with prompt files, tool permissions, and MCP server configs
+that grant real capabilities — shell, filesystem, cloud, database — and they
+reference AI/API keys that leak like any other secret. In 2025–2026 that surface
+became a genuine supply-chain risk: a prompt tweak, a widened MCP permission, or
+a committed key can hand an agent far more power than a reviewer notices in a
+diff. AigenGuard makes those changes legible in the normal commit workflow,
+before they land — and it reviews that code **statically, without ever running
+it** (see the [threat model](docs/threat-model.md)).
+
 > **Proof it doesn't cry wolf.** On a labelled 18-fixture regression corpus
 > (10 benign, 8 risky), AigenGuard catches **8/8 risky fixtures** at the
 > expected severity and raises **0 false-positive blocking findings** on the
@@ -41,14 +52,10 @@ The image above is a real capture (`aigenguard activate` → a blocked
 `git commit` → an advisory preview of the findings). Regenerate it and the HTML
 report screenshot with `python scripts/generate_assets.py`.
 
-AigenGuard helps review AI-agent repositories before risky changes land in git.
-It installs a repo-local pre-commit guard and produces deterministic static
-review signals for code, prompts, MCP config, policy gaps, and AI/API credential
-context.
-
-AI-agent repos often spread important behavior across prompt files, tool
-permissions, MCP servers, and credential references. AigenGuard makes those
-changes visible in the normal commit workflow.
+AigenGuard installs a repo-local pre-commit guard and produces deterministic
+static review signals for code, prompts, MCP config, policy gaps, and AI/API
+credential context. For how it relates to SAST, secret scanners, and SBOM
+tools, see the [comparison](docs/comparison.md).
 
 This is the **1.0.0** release line. AigenGuard is
 [published on PyPI](https://pypi.org/project/aigenguard/); `pip install aigenguard`
