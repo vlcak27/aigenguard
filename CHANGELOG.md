@@ -25,6 +25,10 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
 - Added a committed 1280x640 social-preview image (`docs/assets/og-image.png`,
   via `scripts/generate_og_image.py`) and `docs/repo-setup.md` (GitHub About
   text, Topics, and where to upload the social image).
+- Added an honest, reproducible launch write-up built on the real 5-repo
+  false-positive finding (`docs/writeup.md`), a `docs/launch-checklist.md` (where
+  and how a human shares it), and `docs/good-first-issues.md` (8 scoped
+  contributor tasks with acceptance criteria), cross-linked from CONTRIBUTING.
 
 ### Real-world validation and detector precision
 
