@@ -81,7 +81,9 @@ def test_normalize_policy_only_raises_controlled_errors(raw: dict) -> None:
     try:
         normalize_toml_policy(raw)
     except PolicyError:
-        pass
+        # Expected for invalid fuzzed policy inputs; only unexpected exceptions
+        # should fail this test.
+        return
 
 
 # --- no secret-value leakage --------------------------------------------------
