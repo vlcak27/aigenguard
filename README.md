@@ -326,7 +326,7 @@ See [RunBOM](docs/runbom.md) for instrumentation and `.agentbom/` artifacts.
 | --- | --- |
 | Providers and models | OpenAI, Anthropic, Gemini, Ollama, OpenRouter, GPT/o-series, Claude, Gemini, Llama, Mistral, Qwen, Grok, Cohere, Perplexity |
 | Frameworks | LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen/AG2, Semantic Kernel, Pydantic AI, OpenAI Agents SDK, Mastra, Vercel AI SDK, LiteLLM |
-| Prompts | `AGENTS.md`, `CLAUDE.md`, `prompts/*.md`, prompt YAML |
+| Prompts | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `copilot-instructions.md`, `.cursorrules`, `.clinerules`, `.windsurfrules`, `prompts/*.md`, prompt YAML |
 | MCP | `mcp.json`, `.mcp.json`, `claude_desktop_config.json`, Cursor/Claude MCP config paths |
 | Capabilities | shell, code execution, network, database, cloud, MCP tool invocation |
 | Secret references | credential names such as `OPENAI_API_KEY`, never values |
@@ -482,6 +482,7 @@ Useful docs:
 - [Novelty: vs Semgrep/Gitleaks/SAST](docs/novelty.md)
 - [Threat model](docs/threat-model.md)
 - [Adversarial robustness (fuzzing)](docs/robustness.md)
+- [Detection coverage & evasion matrix](docs/evasion.md)
 - [Supply-chain security (of AigenGuard itself)](docs/supply-chain.md)
 - [Comparison](docs/comparison.md)
 - [Agent risk taxonomy](docs/agent-risk-taxonomy.md)

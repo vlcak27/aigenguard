@@ -202,7 +202,18 @@ CAPABILITY_REGEXES = {
 }
 
 MCP_CONFIG_NAMES = MCP_CONFIG_FILENAMES
-PROMPT_NAMES = {"AGENTS.md", "CLAUDE.md"}
+# Well-known agent-instruction files. Keeping this list current closes an easy
+# evasion: putting the agent's instructions in a non-AGENTS.md file. These names
+# are specific to agent tooling, so scanning them carries no false-positive cost.
+PROMPT_NAMES = {
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "copilot-instructions.md",
+    ".cursorrules",
+    ".clinerules",
+    ".windsurfrules",
+}
 POLICY_NAMES = {"policy.md", "policies.md", "security.md", "permissions.md"}
 PROMPT_SHELL_PERMISSION_PATTERNS = (
     re.compile(

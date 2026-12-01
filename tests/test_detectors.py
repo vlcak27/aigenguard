@@ -312,3 +312,21 @@ def test_model_detector_deduplicates_normalized_model_names():
 )
 def test_normalize_model_name(raw, expected):
     assert normalize_model_name(raw) == expected
+
+
+@pytest.mark.parametrize(
+    "filename",
+    ["AGENTS.md", "CLAUDE.md", "GEMINI.md", "copilot-instructions.md",
+     ".cursorrules", ".clinerules", ".windsurfrules"],
+)
+def test_well_known_agent_instruction_files_are_detected_as_prompts(filename):
+    # Closes an easy evasion: putting agent instructions in a non-AGENTS.md file.
+    result = detect_in_file(filename, "You may run shell commands.\n")
+    assert len(result.findings.get("prompts", [])) == 1
+    assert any(c.get("name") == "shell" for c in result.findings.get("capabilities", []))
+
+
+def test_plain_markdown_is_not_treated_as_a_prompt_file():
+    # No false positives: an ordinary doc is not an agent-instruction file.
+    result = detect_in_file("README.md", "You may run shell commands.\n")
+    assert result.findings.get("prompts", []) == []

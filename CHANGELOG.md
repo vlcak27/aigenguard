@@ -4,6 +4,17 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
 
 ## Unreleased
 
+### Detection coverage and evasion
+
+- Added `docs/evasion.md`: an honest matrix of what each detector catches
+  reliably, what it catches weakly, and how it can be evaded (obfuscation,
+  encoding, indirection), with a clear statement that AigenGuard is a review
+  signal, not an enforcement boundary.
+- Closed a cheap, no-false-positive evasion: recognize the well-known
+  agent-instruction files `GEMINI.md`, `copilot-instructions.md`, `.cursorrules`,
+  `.clinerules`, and `.windsurfrules` as prompt files (previously only
+  `AGENTS.md`/`CLAUDE.md`), with a regression test.
+
 ### Adversarial robustness
 
 - Added a fuzz/property suite (`tests/test_fuzz.py`, Hypothesis dev-dep) that
