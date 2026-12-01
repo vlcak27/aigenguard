@@ -4,6 +4,22 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
 
 ## Unreleased
 
+### Supply-chain security (of AigenGuard itself)
+
+- Pinned every GitHub Action (`uses:`) in every workflow and in `action.yml` to a
+  full commit SHA with a `# vX` comment; added a policy and a grep check in
+  `docs/supply-chain.md`.
+- Added `.github/dependabot.yml` (github-actions, pip dev deps, docker) to keep
+  the pins current.
+- Added an OpenSSF Scorecard workflow (+ README badge) and a CodeQL workflow
+  (`security-and-quality`) for the Python code.
+- Release workflow now attests SLSA build provenance for the wheel/sdist
+  (`actions/attest-build-provenance`, verifiable with `gh attestation verify`)
+  and publishes a CycloneDX **self-SBOM** (`aigenguard-sbom.cdx.json`,
+  dogfooding its own `--cyclonedx` output) as a release artifact.
+- Documented all of the above with verification commands in
+  `docs/supply-chain.md`; added an acknowledgement expectation to SECURITY.md.
+
 ### Adoption and discoverability
 
 - Added a `Dockerfile` (zero-dep package + git, non-root) and a `docker.yml`

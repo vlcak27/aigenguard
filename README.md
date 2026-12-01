@@ -17,6 +17,7 @@ they land in git.
 ![PyPI](https://img.shields.io/pypi/v/aigenguard)
 ![Python](https://img.shields.io/pypi/pyversions/aigenguard)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/vlcak27/aigenguard/badge)](https://securityscorecards.dev/viewer/?uri=github.com/vlcak27/aigenguard)
 
 **Try it now** (no install): `uvx aigenguard scan . --pretty` — or add a one-line
 [pre-commit hook or GitHub Action](#three-ways-to-adopt-each-30-seconds-no-lock-in).
@@ -480,6 +481,7 @@ Useful docs:
 - [Real-world validation](benchmarks/realworld/README.md)
 - [Novelty: vs Semgrep/Gitleaks/SAST](docs/novelty.md)
 - [Threat model](docs/threat-model.md)
+- [Supply-chain security (of AigenGuard itself)](docs/supply-chain.md)
 - [Comparison](docs/comparison.md)
 - [Agent risk taxonomy](docs/agent-risk-taxonomy.md)
 - [Troubleshooting](docs/troubleshooting.md)

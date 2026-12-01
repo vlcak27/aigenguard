@@ -1,0 +1,32 @@
+version: 2
+updates:
+  # GitHub Actions are pinned to full commit SHAs; Dependabot keeps them current
+  # (and bumps the trailing `# vX` comment) via PRs.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Dev-only Python dependencies (the package has zero runtime dependencies).
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "deps"
+    groups:
+      dev-dependencies:
+        patterns: ["*"]
+
+  # Docker base image for the published container.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "docker"

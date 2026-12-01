@@ -27,6 +27,11 @@ private contact path.
 Do not include secret values, private repository contents, customer data, or
 payloads that execute code.
 
+Maintainers aim to acknowledge a valid report within a few days and to discuss a
+fix and disclosure timeline from there. See
+[docs/supply-chain.md](docs/supply-chain.md) for how releases are attested and
+how to enable private vulnerability reporting.
+
 Useful reports include:
 
 - AigenGuard version
