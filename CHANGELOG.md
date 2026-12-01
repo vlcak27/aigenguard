@@ -4,6 +4,19 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
 
 ## Unreleased
 
+### Adversarial robustness
+
+- Added a fuzz/property suite (`tests/test_fuzz.py`, Hypothesis dev-dep) that
+  asserts the scanner never crashes, hangs, executes/imports scanned code, or
+  leaks a secret value on hostile input, and that the 1 MB / binary /
+  symlink-loop limits hold. It runs as part of the normal test suite in CI.
+- Fixed three denial-of-service vectors the suite found in untrusted input:
+  a quadratic slowdown in secret-leak detection on lines with many
+  credential-shaped tokens (now linear, plus a 200-finding-per-file cap); a
+  `RecursionError` crash on deeply nested MCP JSON; and a `RecursionError` crash
+  on deeply nested TOML policies (now a controlled `PolicyError`). Documented in
+  `docs/robustness.md`.
+
 ### Supply-chain security (of AigenGuard itself)
 
 - Pinned every GitHub Action (`uses:`) in every workflow and in `action.yml` to a

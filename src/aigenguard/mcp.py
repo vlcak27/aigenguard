@@ -126,10 +126,15 @@ def analyze_mcp_config(
 
     try:
         data = json.loads(text)
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, RecursionError):
+        # RecursionError: deeply nested JSON is an untrusted-input DoS vector; the
+        # scanner must not crash on a hostile mcp.json.
         return [_config_finding(relpath, confidence, "invalid_json")]
 
-    servers = _extract_server_definitions(data)
+    try:
+        servers = _extract_server_definitions(data)
+    except RecursionError:
+        return [_config_finding(relpath, confidence, "invalid_json")]
     if not servers:
         return [_config_finding(relpath, confidence, "no_servers")]
 

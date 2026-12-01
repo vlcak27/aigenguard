@@ -481,6 +481,7 @@ Useful docs:
 - [Real-world validation](benchmarks/realworld/README.md)
 - [Novelty: vs Semgrep/Gitleaks/SAST](docs/novelty.md)
 - [Threat model](docs/threat-model.md)
+- [Adversarial robustness (fuzzing)](docs/robustness.md)
 - [Supply-chain security (of AigenGuard itself)](docs/supply-chain.md)
 - [Comparison](docs/comparison.md)
 - [Agent risk taxonomy](docs/agent-risk-taxonomy.md)
