@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -54,15 +54,15 @@ Repository = "https://github.com/vlcak27/aigenguard"
 
 [project.optional-dependencies]
 dev = [
-    "build>=1",
-    "coverage[toml]>=7",
-    "hypothesis>=6",
-    "mypy==2.3.1",
-    "pre-commit>=4",
-    "pytest>=8",
-    "pyyaml>=6",
-    "jsonschema>=4.18",
-    "ruff==0.16.9",
+    "build>=1.6.1",
+    "coverage[toml]>=7.17.5",
+    "hypothesis>=6.170.23",
+    "mypy==2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pyyaml>=6.0.4",
+    "jsonschema>=4.26.0",
+    "ruff==0.17.6",
 ]
 
 [project.scripts]
