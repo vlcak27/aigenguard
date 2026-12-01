@@ -1,6 +1,6 @@
 # AI-agent config risk report
 
-*Aggregate snapshot generated 2026-11-30 by `scripts/risk_report.py`.*
+*Aggregate snapshot generated 2026-12-01 by `scripts/risk_report.py`.*
 
 A reproducible, aggregate look at the **shape** of the AI-agent configuration surface across a pinned set of popular public repositories. This is a methodology demonstration, **not** an accusation or a ranking: the signals below are neutral, public inventory facts, and AigenGuard is a static review tool whose findings are review signals, not proven vulnerabilities.
 
