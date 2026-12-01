@@ -202,7 +202,18 @@ CAPABILITY_REGEXES = {
 }
 
 MCP_CONFIG_NAMES = MCP_CONFIG_FILENAMES
-PROMPT_NAMES = {"AGENTS.md", "CLAUDE.md"}
+# Well-known agent-instruction files. Keeping this list current closes an easy
+# evasion: putting the agent's instructions in a non-AGENTS.md file. These names
+# are specific to agent tooling, so scanning them carries no false-positive cost.
+PROMPT_NAMES = {
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "copilot-instructions.md",
+    ".cursorrules",
+    ".clinerules",
+    ".windsurfrules",
+}
 POLICY_NAMES = {"policy.md", "policies.md", "security.md", "permissions.md"}
 PROMPT_SHELL_PERMISSION_PATTERNS = (
     re.compile(
@@ -623,16 +634,35 @@ def detect_secret_references(text: str, relpath: str) -> list[dict[str, str]]:
     ]
 
 
+# Bound total secret-leak findings per file. Real files have very few; a file
+# with hundreds of secret-shaped tokens is adversarial, and the per-match
+# dedup/redaction is otherwise quadratic in the number of matches (a DoS vector,
+# since the scanner runs on untrusted trees). 200 is far more than any genuine
+# repository needs while keeping the worst case bounded.
+MAX_SECRET_LEAK_FINDINGS = 200
+
+
 def detect_secret_leak_values(text: str, relpath: str) -> list[dict[str, object]]:
     findings: list[dict[str, object]] = []
     for line_number, line in enumerate(text.splitlines(), start=1):
+        if len(findings) >= MAX_SECRET_LEAK_FINDINGS:
+            break
         if _is_comment_only(line):
             continue
+        # The redacted evidence depends only on (line, provider), not on the
+        # individual match, so compute it at most once per provider per line.
+        # Recomputing it per match scans the whole line each time, which is
+        # quadratic on an adversarial line full of credential-shaped tokens.
+        evidence_by_provider: dict[str, str] = {}
         for provider, category, title, pattern in SECRET_VALUE_PATTERNS:
             for match in pattern.finditer(line):
+                if len(findings) >= MAX_SECRET_LEAK_FINDINGS:
+                    break
                 value = match.group(0)
                 if _is_placeholder_secret_value(value):
                     continue
+                if provider not in evidence_by_provider:
+                    evidence_by_provider[provider] = _redacted_evidence_for_line(line, provider)
                 _append_unique(
                     findings,
                     _secret_leak_finding(
@@ -641,11 +671,13 @@ def detect_secret_leak_values(text: str, relpath: str) -> list[dict[str, object]
                         title=title,
                         relpath=relpath,
                         line=line_number,
-                        evidence=_redacted_evidence_for_line(line, provider),
+                        evidence=evidence_by_provider[provider],
                         confidence="high",
                     ),
                 )
         for match in GENERIC_SECRET_VALUE_RE.finditer(line):
+            if len(findings) >= MAX_SECRET_LEAK_FINDINGS:
+                break
             name = match.group("name")
             value = match.group("value")
             if _matches_provider_secret_value(value):
@@ -668,10 +700,15 @@ def detect_secret_leak_values(text: str, relpath: str) -> list[dict[str, object]
                 ),
             )
         if "cohere" in line.lower() and GENERIC_SECRET_VALUE_RE.search(line) is None:
+            cohere_evidence: str | None = None
             for match in COHERE_SECRET_ASSIGNMENT_RE.finditer(line):
+                if len(findings) >= MAX_SECRET_LEAK_FINDINGS:
+                    break
                 value = match.group("value")
                 if _is_placeholder_secret_value(value):
                     continue
+                if cohere_evidence is None:
+                    cohere_evidence = _redacted_evidence_for_line(line, "cohere")
                 _append_unique(
                     findings,
                     _secret_leak_finding(
@@ -680,7 +717,7 @@ def detect_secret_leak_values(text: str, relpath: str) -> list[dict[str, object]
                         title="Possible Cohere API key value",
                         relpath=relpath,
                         line=line_number,
-                        evidence=_redacted_evidence_for_line(line, "cohere"),
+                        evidence=cohere_evidence,
                         confidence="medium",
                     ),
                 )

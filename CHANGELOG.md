@@ -4,6 +4,121 @@ All notable changes to AigenGuard, previously AgentBOM, are documented here.
 
 ## Unreleased
 
+### Detection coverage and evasion
+
+- Added `docs/evasion.md`: an honest matrix of what each detector catches
+  reliably, what it catches weakly, and how it can be evaded (obfuscation,
+  encoding, indirection), with a clear statement that AigenGuard is a review
+  signal, not an enforcement boundary.
+- Closed a cheap, no-false-positive evasion: recognize the well-known
+  agent-instruction files `GEMINI.md`, `copilot-instructions.md`, `.cursorrules`,
+  `.clinerules`, and `.windsurfrules` as prompt files (previously only
+  `AGENTS.md`/`CLAUDE.md`), with a regression test.
+
+### Adversarial robustness
+
+- Added a fuzz/property suite (`tests/test_fuzz.py`, Hypothesis dev-dep) that
+  asserts the scanner never crashes, hangs, executes/imports scanned code, or
+  leaks a secret value on hostile input, and that the 1 MB / binary /
+  symlink-loop limits hold. It runs as part of the normal test suite in CI.
+- Fixed three denial-of-service vectors the suite found in untrusted input:
+  a quadratic slowdown in secret-leak detection on lines with many
+  credential-shaped tokens (now linear, plus a 200-finding-per-file cap); a
+  `RecursionError` crash on deeply nested MCP JSON; and a `RecursionError` crash
+  on deeply nested TOML policies (now a controlled `PolicyError`). Documented in
+  `docs/robustness.md`.
+
+### Supply-chain security (of AigenGuard itself)
+
+- Pinned every GitHub Action (`uses:`) in every workflow and in `action.yml` to a
+  full commit SHA with a `# vX` comment; added a policy and a grep check in
+  `docs/supply-chain.md`.
+- Added `.github/dependabot.yml` (github-actions, pip dev deps, docker) to keep
+  the pins current.
+- Added an OpenSSF Scorecard workflow (+ README badge) and a CodeQL workflow
+  (`security-and-quality`) for the Python code.
+- Release workflow now attests SLSA build provenance for the wheel/sdist
+  (`actions/attest-build-provenance`, verifiable with `gh attestation verify`)
+  and publishes a CycloneDX **self-SBOM** (`aigenguard-sbom.cdx.json`,
+  dogfooding its own `--cyclonedx` output) as a release artifact.
+- Documented all of the above with verification commands in
+  `docs/supply-chain.md`; added an acknowledgement expectation to SECURITY.md.
+
+### Adoption and discoverability
+
+- Added a `Dockerfile` (zero-dep package + git, non-root) and a `docker.yml`
+  workflow that publishes `ghcr.io/vlcak27/aigenguard` on release, plus
+  `docs/docker.md`. Added `src/aigenguard/__main__.py` so `python -m aigenguard`
+  works and the container entrypoint is robust.
+- Added a Homebrew formula (`homebrew/aigenguard.rb`, zero resource stanzas since
+  there are no runtime deps) and `docs/homebrew.md` tap checklist.
+- Added `.pre-commit-hooks.yaml` so pre-commit-framework users can adopt
+  AigenGuard in one `.pre-commit-config.yaml` entry. The hook runs
+  `aigenguard guard --staged --mode enforce` against a committed
+  `aigenguard.toml`, blocks violating commits, writes no files, and never
+  executes or imports scanned code.
+- Documented zero-install usage with `uvx aigenguard ...` / `pipx run
+  aigenguard ...` and a six-line GitHub Actions snippet, in a new README "Three
+  ways to adopt" section.
+- Sharpened the Action `description` and added `docs/marketplace-publish.md`, a
+  maintainer checklist for the PyPI release and the GitHub Actions Marketplace
+  listing (including deleting the stale `v1`/`v1.0.1` tags that point at an old
+  0.1.1 commit).
+- Put the real blocked-commit capture at the very top of the README, added a
+  coverage badge, and generated a reproducible asciinema cast
+  (`docs/assets/demo.cast`, via `scripts/generate_assets.py`) with a documented
+  one-command GIF export for the maintainer.
+- Added a committed 1280x640 social-preview image (`docs/assets/og-image.png`,
+  via `scripts/generate_og_image.py`) and `docs/repo-setup.md` (GitHub About
+  text, Topics, and where to upload the social image).
+- Added an honest, reproducible launch write-up built on the real 5-repo
+  false-positive finding (`outreach/launch-post.md`), a `outreach/posting-checklist.md` (where
+  and how a human shares it), and `docs/good-first-issues.md` (8 scoped
+  contributor tasks with acceptance criteria), cross-linked from CONTRIBUTING.
+- Broadened PyPI keywords and classifiers for discoverability (MCP, LLM/AI
+  security, DevSecOps, SAST, supply-chain, pre-commit) without changing the
+  project description.
+- Added `outreach/list-submissions.md`: ready-to-send entries for real curated
+  lists (awesome-mcp-security, awesome-llm-security, awesome-ai-security,
+  awesome-devsecops, the pre-commit.com registry), each with the target repo,
+  exact entry text, and a "verify before submitting" note. A human opens the PRs.
+- Added a static, zero-dependency GitHub Pages landing page (`docs/index.html`
+  + `docs/.nojekyll`) with the pitch, real demo, both honest accuracy figures,
+  install options, and a comparison table, tuned (honestly) for queries like
+  "MCP security scanner" and "AI agent pre-commit security". `docs/seo.md`
+  records the target keywords, their placement, and how to enable Pages.
+- Consolidated the outreach kit under `outreach/` (moved the launch write-up and
+  posting checklist there) and added platform-specific, truthful, human-posted
+  variants: Show HN, r/netsec (findings-framed), lobste.rs, a dev.to/Medium
+  article wrapper with canonical URL, three LinkedIn/X posts, and meetup/
+  conference CFP abstracts — all with an integrity preamble (disclose authorship,
+  real numbers only, no fake engagement).
+
+### Recurring risk-report engine and community
+
+- Added `scripts/risk_report.py` and a monthly `risk-report.yml` workflow that
+  re-scan the pinned public corpus and publish `docs/risk-report.md` — an
+  aggregate, reproducible snapshot of the AI-agent config surface. Responsible by
+  construction: aggregate/neutral public inventory only (distinct provider/
+  framework/capability kinds, not per-file occurrences), no per-repo shaming, no
+  secret values, and a documented stance to disclose any real leak privately
+  first. The current snapshot finds 0 real credential leaks.
+- Opened the README with a 10-second hook (a "try it now" line and a proof line)
+  and added a Community section (report false positives, good first issues,
+  Discussions). Documented enabling Discussions in `docs/repo-setup.md`.
+
+### In-PR results and badge
+
+- Added an opt-in `pr-comment` input to the GitHub Action: on `pull_request`
+  events it posts (and updates in place, by marker) the generated Markdown report
+  as a PR comment, using the workflow's own `GITHUB_TOKEN`. The scan stays
+  static-only — only the already-generated report is posted; no new runtime
+  dependency, and the fail-on step remains last. Documented in
+  `docs/github-action.md`.
+- Added a "Guarded by AigenGuard" badge (`docs/assets/guarded-by-aigenguard.svg`
+  + shields snippet) and `docs/badge.md`, with an explicit honesty rule: only
+  display it on repos that actually run AigenGuard.
+
 ### Real-world validation and detector precision
 
 - Added a reproducible real-world validation corpus

@@ -27,6 +27,7 @@ AigenGuard redacts it everywhere, so no secret value is ever written to an asset
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -37,6 +38,7 @@ EXAMPLE = ROOT / "examples" / "mcp-risky-agent"
 ASSETS = ROOT / "docs" / "assets"
 TERMINAL_SVG = ASSETS / "blocked-commit.svg"
 REPORT_PNG = ASSETS / "html-report.png"
+DEMO_CAST = ASSETS / "demo.cast"
 
 # Synthetic, obviously-fake canary. Never a real secret; always redacted.
 CANARY = "sk-proj-AIGENGUARDDEMOCANARY00000000000000000001"
@@ -233,6 +235,77 @@ font-family="{FONT}" font-size="13">bash — aigenguard</text>
     out_path.write_text(svg, encoding="utf-8")
 
 
+# --- asciinema v2 cast (standard library only) ------------------------------
+
+_ANSI_RESET = "\x1b[0m"
+
+
+def _ansi_for_line(line: str) -> str:
+    stripped = line.strip()
+    if stripped.startswith("CRITICAL") or stripped.startswith("AigenGuard blocked"):
+        return "\x1b[1;31m"  # bold red
+    if stripped.startswith("HIGH"):
+        return "\x1b[1;33m"  # bold yellow
+    if stripped.startswith("MEDIUM"):
+        return "\x1b[33m"
+    if stripped.startswith(("Why:", "Fix:", "Secret values", "Detailed report:")):
+        return "\x1b[90m"  # dim
+    if stripped.startswith(("Commit allowed", "Commit blocked")) or "more policy item" in stripped:
+        return "\x1b[90m"
+    if stripped in {"mcp.json", "agent.py"} or (
+        ":" in stripped and " " not in stripped and not stripped.startswith("$")
+    ):
+        return "\x1b[34m"  # blue location
+    return ""
+
+
+def render_cast(lines: list[str], out_path: Path) -> None:
+    """Emit an asciinema v2 cast replaying the captured transcript, with typing."""
+    cols = max(len(line) for line in lines) + 2
+    rows = len(lines) + 2
+    header = {
+        "version": 2,
+        "width": cols,
+        "height": rows,
+        "timestamp": 0,
+        "env": {"TERM": "xterm-256color", "SHELL": "/bin/bash"},
+    }
+    events: list[tuple[float, str, str]] = []
+    t = 0.0
+
+    def emit(data: str) -> None:
+        events.append((round(t, 3), "o", data))
+
+    for line in lines:
+        if line.startswith("$ "):
+            t += 0.45
+            emit("\x1b[32m$ \x1b[0m")
+            body = line[2:]
+            comment = ""
+            if "   #" in body:
+                body, tail = body.split("   #", 1)
+                comment = "   #" + tail
+            for char in body:
+                t += 0.035
+                emit(char)
+            if comment:
+                t += 0.1
+                emit("\x1b[90m" + comment + _ANSI_RESET)
+            t += 0.12
+            emit("\r\n")
+            t += 0.5
+        else:
+            t += 0.09
+            color = _ansi_for_line(line)
+            emit(f"{color}{line}{_ANSI_RESET}\r\n" if color else f"{line}\r\n")
+    t += 1.5  # hold the final frame
+
+    with out_path.open("w", encoding="utf-8") as handle:
+        handle.write(json.dumps(header) + "\n")
+        for stamp, kind, data in events:
+            handle.write(json.dumps([stamp, kind, data]) + "\n")
+
+
 # --- HTML report screenshot (Node Playwright) -------------------------------
 
 NODE_SCRIPT = """
@@ -290,6 +363,8 @@ def main() -> int:
         transcript = capture_transcript(repo)
         render_terminal_svg(transcript, TERMINAL_SVG)
         print(f"Wrote {TERMINAL_SVG.relative_to(ROOT)} ({len(transcript)} lines, real output)")
+        render_cast(transcript, DEMO_CAST)
+        print(f"Wrote {DEMO_CAST.relative_to(ROOT)} (asciinema v2 cast)")
         if screenshot_report(tmp):
             print(f"Wrote {REPORT_PNG.relative_to(ROOT)} (real HTML report screenshot)")
     return 0

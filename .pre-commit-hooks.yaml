@@ -1,0 +1,13 @@
+-   id: aigenguard
+    name: AigenGuard (AI-agent policy guard)
+    description: >-
+        Statically review the staged commit for risky prompts, MCP permissions,
+        risky capabilities, and leaked AI/API keys, and block commits that
+        violate the committed aigenguard.toml policy. Writes no files and never
+        executes or imports the scanned code. Create a policy first with
+        `aigenguard scan . --suggest-policy aigenguard.toml`.
+    entry: aigenguard guard . --staged --mode enforce --policy aigenguard.toml
+    language: python
+    pass_filenames: false
+    always_run: true
+    require_serial: true

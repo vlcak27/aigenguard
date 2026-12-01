@@ -1,13 +1,31 @@
 # AigenGuard
 
 Local-first, zero-dependency pre-commit guard that statically reviews AI-agent
-repositories for risky prompts, MCP permissions, and leaked AI/API keys.
+repositories for risky prompts, MCP permissions, and leaked AI/API keys — before
+they land in git.
+
+<!-- TODO(maintainer): this is a real static capture. For an animated version,
+     export the committed cast to a GIF and swap the image below:
+       agg docs/assets/demo.cast docs/assets/demo.gif   # github.com/asciinema/agg
+     (or upload docs/assets/demo.cast to asciinema.org and embed the player).
+     Regenerate the capture + cast with: python scripts/generate_assets.py -->
+![AigenGuard installing a repo-local guard, then blocking a risky commit and explaining why, with the secret value redacted](docs/assets/blocked-commit.svg)
 
 ![CI](https://github.com/vlcak27/aigenguard/actions/workflows/ci.yml/badge.svg)
 [![Precision Corpus](https://github.com/vlcak27/aigenguard/actions/workflows/precision-corpus.yml/badge.svg)](https://github.com/vlcak27/aigenguard/actions/workflows/precision-corpus.yml)
+![Coverage](https://img.shields.io/badge/coverage-91%25-brightgreen)
 ![PyPI](https://img.shields.io/pypi/v/aigenguard)
 ![Python](https://img.shields.io/pypi/pyversions/aigenguard)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/vlcak27/aigenguard/badge)](https://securityscorecards.dev/viewer/?uri=github.com/vlcak27/aigenguard)
+
+**Try it now** (no install): `uvx aigenguard scan . --pretty` — or add a one-line
+[pre-commit hook or GitHub Action](#three-ways-to-adopt-each-30-seconds-no-lock-in).
+Zero runtime dependencies, static-only (it never runs your code).
+
+**Proof, not promises:** 0 false positives / 0 false negatives on an 18-fixture
+synthetic corpus, and a measured **357 → 5** false-positive reduction on 5 real
+public AI-agent repos after honest triage (details below).
 
 ## Why this exists
 
@@ -57,13 +75,9 @@ aigenguard guard examples/mcp-risky-agent \
 You immediately get real review signals — high-risk MCP servers, risky
 reachable capabilities, and a redacted AI-key leak — each with a `Why` and a
 `Fix`. Point AigenGuard at your own repo with `aigenguard activate`, and the
-same checks run on every `git commit`:
-
-![AigenGuard activating a repo-local guard, then blocking a risky commit and explaining why, with the secret value redacted](docs/assets/blocked-commit.svg)
-
-The image above is a real capture (`aigenguard activate` → a blocked
-`git commit` → an advisory preview of the findings). Regenerate it and the HTML
-report screenshot with `python scripts/generate_assets.py`.
+same checks run on every `git commit` — that is exactly the capture at the top
+of this README (a real `activate` → blocked `git commit` → findings preview,
+regenerated with `python scripts/generate_assets.py`).
 
 AigenGuard installs a repo-local pre-commit guard and produces deterministic
 static review signals for code, prompts, MCP config, policy gaps, and AI/API
@@ -77,6 +91,69 @@ installs the latest release. New here? Follow the
 [install → finding → fix walkthrough](docs/demo-workflow.md#configuration-review-in-five-minutes)
 using the published package and a disposable demo. It is intended for developers
 reviewing supported MCP configuration in Git; it does not verify runtime access.
+
+## Three ways to adopt (each ~30 seconds, no lock-in)
+
+AigenGuard never executes or imports your code in any of these.
+
+**1. Run it with no install** — via [uv](https://docs.astral.sh/uv/) or
+[pipx](https://pipx.pypa.io/):
+
+```bash
+uvx aigenguard scan . --pretty          # or: pipx run aigenguard scan . --pretty
+```
+
+**2. Pre-commit framework** — first create and commit a policy (one time), then
+add the hook:
+
+```bash
+uvx aigenguard scan . --suggest-policy aigenguard.toml   # review, then:
+git add aigenguard.toml
+```
+
+```yaml
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/vlcak27/aigenguard
+    rev: v1.0.0
+    hooks:
+      - id: aigenguard
+```
+
+Run `pre-commit install`. The hook scans the staged commit against
+`aigenguard.toml`, blocks commits that violate it, and writes no files.
+
+**3. GitHub Actions** — six lines in `.github/workflows/aigenguard.yml`:
+
+```yaml
+name: AigenGuard
+on: [pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vlcak27/aigenguard@v1.0.0
+```
+
+Add `with: { pr-comment: true }` (and `permissions: pull-requests: write`) to
+post the review as a PR comment that updates in place. See the
+[full Action options](docs/github-action.md) and the
+[Marketplace publishing checklist](docs/marketplace-publish.md).
+
+**Also available:** [Docker](docs/docker.md)
+(`docker run --rm -v "$PWD:/repo:ro" ghcr.io/vlcak27/aigenguard scan /repo --pretty`)
+and [Homebrew](docs/homebrew.md) (`brew install vlcak27/aigenguard/aigenguard`).
+
+Running AigenGuard? Show the
+[![Guarded by AigenGuard](https://img.shields.io/badge/guarded%20by-AigenGuard-3fb950)](docs/badge.md)
+badge (honest use only — see [docs/badge.md](docs/badge.md)).
+
+> **Versions.** `uvx aigenguard` runs the latest build published to
+> [PyPI](https://pypi.org/project/aigenguard/) today. The pinned `v1.0.0` in the
+> pre-commit and Action examples is the release that first ships the pre-commit
+> hook; publishing it (tag + PyPI + Marketplace) is a maintainer step tracked in
+> [docs/marketplace-publish.md](docs/marketplace-publish.md).
 
 ## Primary Workflow
 
@@ -249,7 +326,7 @@ See [RunBOM](docs/runbom.md) for instrumentation and `.agentbom/` artifacts.
 | --- | --- |
 | Providers and models | OpenAI, Anthropic, Gemini, Ollama, OpenRouter, GPT/o-series, Claude, Gemini, Llama, Mistral, Qwen, Grok, Cohere, Perplexity |
 | Frameworks | LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen/AG2, Semantic Kernel, Pydantic AI, OpenAI Agents SDK, Mastra, Vercel AI SDK, LiteLLM |
-| Prompts | `AGENTS.md`, `CLAUDE.md`, `prompts/*.md`, prompt YAML |
+| Prompts | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `copilot-instructions.md`, `.cursorrules`, `.clinerules`, `.windsurfrules`, `prompts/*.md`, prompt YAML |
 | MCP | `mcp.json`, `.mcp.json`, `claude_desktop_config.json`, Cursor/Claude MCP config paths |
 | Capabilities | shell, code execution, network, database, cloud, MCP tool invocation |
 | Secret references | credential names such as `OPENAI_API_KEY`, never values |
@@ -404,7 +481,28 @@ Useful docs:
 - [Real-world validation](benchmarks/realworld/README.md)
 - [Novelty: vs Semgrep/Gitleaks/SAST](docs/novelty.md)
 - [Threat model](docs/threat-model.md)
+- [Adversarial robustness (fuzzing)](docs/robustness.md)
+- [Detection coverage & evasion matrix](docs/evasion.md)
+- [Supply-chain security (of AigenGuard itself)](docs/supply-chain.md)
 - [Comparison](docs/comparison.md)
 - [Agent risk taxonomy](docs/agent-risk-taxonomy.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [RunBOM](docs/runbom.md)
+- [AI-agent config risk report](docs/risk-report.md) (regenerated monthly)
+- Install: [Docker](docs/docker.md) · [Homebrew](docs/homebrew.md) · [badge](docs/badge.md)
+- Maintainer: [Marketplace](docs/marketplace-publish.md) · [repo setup](docs/repo-setup.md) · [SEO](docs/seo.md) · [outreach kit](outreach/README.md)
+
+## Community
+
+AigenGuard is young and actively looking for real-world feedback — especially
+false positives and missed detections.
+
+- **Found a false positive or a miss?** That's the most valuable thing you can
+  report. Open an issue; we add real cases to the
+  [real-world corpus](benchmarks/realworld/README.md).
+- **Want to contribute?** Start with a
+  [good first issue](docs/good-first-issues.md) and the
+  [contributing guide](CONTRIBUTING.md) (dev loop, how to add a fixture or a
+  real-repo label).
+- **Questions or ideas?** Use GitHub Discussions (maintainers: enable it under
+  Settings → Features; see [repo setup](docs/repo-setup.md)).

@@ -89,6 +89,10 @@ def load_toml_policy(path: Path) -> dict[str, Any]:
         column = getattr(exc, "colno", None)
         location = f" at line {line}, column {column}" if line and column else ""
         raise PolicyError(f"invalid policy TOML{location}: {path}") from exc
+    except RecursionError as exc:
+        # Deeply nested TOML is an untrusted-input DoS vector; fail closed with a
+        # controlled policy error rather than crashing the scan.
+        raise PolicyError(f"policy TOML is too deeply nested: {path}") from exc
     if not isinstance(raw, dict):
         raise PolicyError(f"policy file must contain a TOML table: {path}")
     return normalize_toml_policy(raw)

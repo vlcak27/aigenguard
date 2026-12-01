@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AigenGuard — MCP &amp; AI-agent security scanner for pre-commit &amp; CI</title>
+<meta name="description" content="AigenGuard is a local-first, zero-dependency pre-commit security scanner for AI-agent and MCP repositories. It statically reviews MCP config for risky permissions, prompts that grant shell, and leaked AI/API keys — without executing your code.">
+<meta name="keywords" content="MCP security scanner, AI agent security, AI agent pre-commit security, scan MCP config for risky permissions, LLM security, model context protocol security, AI supply chain security, static analysis, pre-commit hook, DevSecOps, AppSec">
+<link rel="canonical" href="https://vlcak27.github.io/aigenguard/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AigenGuard — MCP & AI-agent security scanner">
+<meta property="og:description" content="Local-first, zero-dependency pre-commit guard that statically reviews AI-agent repos for risky prompts, MCP permissions, and leaked AI/API keys.">
+<meta property="og:image" content="https://vlcak27.github.io/aigenguard/assets/og-image.png">
+<meta property="og:url" content="https://vlcak27.github.io/aigenguard/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AigenGuard — MCP & AI-agent security scanner">
+<meta name="twitter:description" content="Statically review AI-agent repos for risky prompts, MCP permissions, and leaked AI/API keys — before they land in git.">
+<meta name="twitter:image" content="https://vlcak27.github.io/aigenguard/assets/og-image.png">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0d1117; color: #c9d1d9; line-height: 1.6;
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: #58a6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 64px 0 24px; text-align: center; }
+  h1 { font-size: 44px; margin: 0 0 8px; letter-spacing: -1px; }
+  .tag { font-size: 23px; color: #e6edf3; max-width: 760px; margin: 0 auto; }
+  .tag b { color: #58a6ff; }
+  .sub { color: #8b949e; margin-top: 10px; }
+  .cta { margin: 26px 0 8px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { border: 1px solid #30363d; border-radius: 8px; padding: 11px 20px; color: #e6edf3; font-weight: 600; background: #161b22; }
+  .btn.primary { background: #238636; border-color: #2ea043; color: #fff; }
+  .badges { margin-top: 14px; }
+  .badges img { height: 20px; margin: 0 3px; vertical-align: middle; }
+  section { padding: 30px 0; border-top: 1px solid #21262d; }
+  h2 { font-size: 27px; margin: 0 0 14px; }
+  .fig { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: #161b22; border: 1px solid #21262d; border-radius: 10px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .big { font-size: 30px; font-weight: 800; color: #3fb950; }
+  .muted { color: #8b949e; font-size: 14px; }
+  img.shot { max-width: 100%; border: 1px solid #21262d; border-radius: 10px; }
+  pre { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 14px; overflow-x: auto; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: #e6edf3; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #21262d; vertical-align: top; }
+  th { color: #8b949e; font-weight: 600; }
+  footer { padding: 36px 0 64px; color: #6e7681; text-align: center; font-size: 14px; }
+  @media (max-width: 680px) { .fig { grid-template-columns: 1fr; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AigenGuard</h1>
+  <p class="tag">The <b>MCP &amp; AI-agent security scanner</b> that runs in your
+     pre-commit and CI — catching risky prompts, MCP permissions, and leaked
+     AI/API keys <b>before they land in git</b>.</p>
+  <p class="sub">Local-first · zero runtime dependencies · static-only (it never executes the code it scans).</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/vlcak27/aigenguard">View on GitHub</a>
+    <a class="btn" href="#install">Install</a>
+    <a class="btn" href="https://github.com/vlcak27/aigenguard/blob/main/outreach/launch-post.md">Read the 5-repo study</a>
+  </div>
+  <div class="badges">
+    <img src="https://github.com/vlcak27/aigenguard/actions/workflows/ci.yml/badge.svg" alt="CI status">
+    <img src="https://img.shields.io/badge/coverage-91%25-brightgreen" alt="Coverage 91%">
+    <img src="https://img.shields.io/badge/runtime%20deps-0-brightgreen" alt="Zero runtime dependencies">
+    <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+  </div>
+</header>
+
+<section>
+  <h2>See it block a risky commit</h2>
+  <p>A real capture: activate the guard, try to commit an agent repo with a
+     widened MCP permission and a committed key, and watch it block with a
+     <em>Why</em> and a <em>Fix</em> — secret value redacted.</p>
+  <img class="shot" src="assets/blocked-commit.svg" alt="AigenGuard blocking a risky commit and explaining why, with the secret value redacted">
+</section>
+
+<section>
+  <h2>Two honest accuracy signals</h2>
+  <div class="fig">
+    <div class="card">
+      <h3>Synthetic regression corpus</h3>
+      <p class="big">0 FP · 0 FN</p>
+      <p class="muted">On a small, self-authored 18-fixture corpus (10 benign,
+        8 risky). A stability gate — <strong>not</strong> a real-world accuracy
+        estimate.</p>
+    </div>
+    <div class="card">
+      <h3>Real-world sampled run</h3>
+      <p class="big">357 → 5</p>
+      <p class="muted">Secret-leak findings across 5 pinned real public AI-agent
+        repos. The first run was ~100% false positives on a 62-finding sample;
+        tightening the detectors cut it 98.6%. Residual findings are still mostly
+        test-fixture false positives — reported, not hidden.</p>
+    </div>
+  </div>
+  <p class="muted">Both are reproducible from the repo (<code>scripts/precision_corpus.py</code>,
+    <code>scripts/realworld_corpus.py</code>). Secret-leak findings are review
+    signals, not a secret-scanner replacement.</p>
+</section>
+
+<section id="install">
+  <h2>Try it in under a minute</h2>
+  <p>No install (via <a href="https://docs.astral.sh/uv/">uv</a> or pipx):</p>
+  <pre><code>uvx aigenguard scan . --pretty</code></pre>
+  <p>Pre-commit (after committing a policy):</p>
+  <pre><code>repos:
+  - repo: https://github.com/vlcak27/aigenguard
+    rev: v1.0.0
+    hooks:
+      - id: aigenguard</code></pre>
+  <p>GitHub Actions, Docker, Homebrew:</p>
+  <pre><code>uses: vlcak27/aigenguard@v1.0.0
+docker run --rm -v "$PWD:/repo:ro" ghcr.io/vlcak27/aigenguard scan /repo --pretty
+brew install vlcak27/aigenguard/aigenguard</code></pre>
+  <p class="muted">See the <a href="https://github.com/vlcak27/aigenguard#three-ways-to-adopt-each-30-seconds-no-lock-in">adoption guide</a>.</p>
+</section>
+
+<section>
+  <h2>How it compares</h2>
+  <p>AigenGuard models the <strong>agent's configured authority</strong>, a layer
+     generic tools don't. Use it alongside them, not instead.</p>
+  <table>
+    <tr><th>Tool</th><th>Built for</th><th>AigenGuard's difference</th></tr>
+    <tr><td>Semgrep / CodeQL (SAST)</td><td>Language-level code vulnerabilities</td><td>Reviews prompts, MCP permissions, and reachable capabilities — not code bugs.</td></tr>
+    <tr><td>Gitleaks / TruffleHog</td><td>Broad secret discovery</td><td>Ties AI/API keys to the agent's capabilities; not a secret-scanner replacement.</td></tr>
+    <tr><td>SBOM tools</td><td>Dependency inventory</td><td>Inventories the AI-agent surface (providers, frameworks, MCP), not packages.</td></tr>
+  </table>
+  <p class="muted"><a href="https://github.com/vlcak27/aigenguard/blob/main/docs/novelty.md">Worked examples</a> ·
+     <a href="https://github.com/vlcak27/aigenguard/blob/main/docs/comparison.md">full comparison</a> ·
+     <a href="https://github.com/vlcak27/aigenguard/blob/main/docs/threat-model.md">threat model</a></p>
+</section>
+
+<footer>
+  AigenGuard · MIT · <a href="https://github.com/vlcak27/aigenguard">github.com/vlcak27/aigenguard</a><br>
+  A static, local-first security scanner for AI-agent &amp; Model Context Protocol (MCP) repositories.
+</footer>
+
+</div>
+</body>
+</html>

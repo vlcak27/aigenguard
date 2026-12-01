@@ -64,10 +64,14 @@ Raise the floor as coverage improves; never lower it to make a change pass.
 
 ## Good First Contributions
 
+See [docs/good-first-issues.md](docs/good-first-issues.md) for scoped tasks with
+acceptance criteria. In short:
+
 - add a detector test with a minimal fixture
 - improve report wording for non-security reviewers
 - improve docs or demo workflows
 - add a narrowly scoped framework, provider, or model pattern
+- add a real repository + triaged labels to the real-world corpus
 - improve SARIF rule help text
 
 ## Growing the corpora
